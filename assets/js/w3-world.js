@@ -408,21 +408,48 @@
   };
 
   /* ------------------------------------------------------------------ obstacles: what she must never cover */
-  var OBST = 'h1,h2,h3,h4,h5,h6,p,li,a,button,input,select,textarea,label,nav,[role=button],summary,.wb,.btn';
+  var OBST = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,a,button,input,select,textarea,label,nav,[role=button],summary,.wb,.btn,.step-no,.sec-no,.tag,.chip,.turn-v>span,.bad>span';
+  var CTRL = /^(A|BUTTON|INPUT|SELECT|TEXTAREA|NAV|SUMMARY|HEADER)$/;
+  var TEXTY = /^(H[1-6]|P|LI|DT|DD|FIGCAPTION|LABEL)$/;
+  var obstCache = { key: '', t: 0, list: null }, txtRange = D.createRange ? D.createRange() : null;
+  /* the ink a block really shows: its text lines (block boxes are much wider than their words) */
+  function textRects(el, V, push) {
+    var n = el.firstChild, any = false;
+    for (; n; n = n.nextSibling) {
+      var rs = null;
+      if (n.nodeType === 3) {
+        if (!txtRange || !/\S/.test(n.nodeValue)) continue;
+        txtRange.selectNodeContents(n); rs = txtRange.getClientRects();
+      } else if (n.nodeType === 1 && !/^(DIV|UL|OL|DL|SECTION|ARTICLE|FIGURE|TABLE|FORM|SVG|svg)$/.test(n.tagName) && !CTRL.test(n.tagName)) {
+        rs = n.getClientRects(); // inline children: <b>, <small>, <span>…
+      }
+      if (!rs) continue;
+      for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (q.width > 1 && q.height > 1 && overlap(q, V)) { push(q); any = true; } }
+    }
+    return any;
+  }
   function obstacleRects(scope, global, except) {
-    var out = [], V = box(0, 0, vw(), vh());
-    var list = scope ? $$(OBST, scope) : [];
-    if (global) list = list.concat($$('.wb, header, nav, #nq-sound, #intro-logo svg'));
-    list.forEach(function (el) {
-      if (layer && layer.contains(el)) return;
-      if (except && el.contains(except)) return; // the perch itself and what holds it
-      var r = rect(el);
-      if (r.width < 2 || r.height < 2 || !overlap(r, V)) return;
-      var o = box(r.left, r.top, r.right, r.bottom);
-      o.w = /^(P|LI|LABEL)$/.test(el.tagName) ? 0.35 : 1; // running text matters less than headings and controls
-      out.push(o);
-    });
-    return out;
+    var V = box(0, 0, vw(), vh());
+    var key = (scope ? (scope.id || scope.tagName) : '-') + '|' + (global ? 1 : 0) + '|' + (W.scrollY || 0) + '|' + vw() + 'x' + vh();
+    var raw;
+    if (obstCache.list && obstCache.key === key && now() - obstCache.t < 60) raw = obstCache.list; // one evaluation asks many times
+    else {
+      raw = [];
+      var list = scope ? $$(OBST, scope) : [];
+      if (global) list = list.concat($$('.wb, header, nav, #nq-sound, #intro-logo svg'));
+      list.forEach(function (el) {
+        if (layer && layer.contains(el)) return;
+        var r = rect(el);
+        if (r.width < 2 || r.height < 2 || !overlap(r, V)) return;
+        var w = /^(P|LI|LABEL|DD|FIGCAPTION)$/.test(el.tagName) ? 0.35 : 1; // running text matters less than headings and controls
+        var add = function (q) { var o = box(q.left - 4, q.top - 4, q.right + 4, q.bottom + 4); o.w = w; o.el = el; raw.push(o); };
+        if (TEXTY.test(el.tagName) && !(el.getAttribute('role') === 'button')) textRects(el, V, add);
+        else add(r);
+      });
+      obstCache = { key: key, t: now(), list: raw };
+    }
+    if (!except) return raw.slice();
+    return raw.filter(function (o) { return !o.el.contains(except); }); // the perch itself and what holds it
   }
 
   /* ------------------------------------------------------------------ perches */
@@ -503,15 +530,17 @@
     });
     var best = null, order = mine.concat(rest);
     for (var i = 0; i < order.length; i++) {
-      var vs = candidates(order[i]);
-      for (var j = 0; j < vs.length; j++) {
+      var vs = candidates(order[i]), here = null;
+      for (var j = 0; j < vs.length; j++) { // every corner of this perch: keep the one that covers least (the authored one wins ties)
         var r = resolve(spec(order[i], vs[j]), k);
         if (!r.fits || !inView(r.box)) continue;
-        r.cov = cover(r);
+        r.cov = cover(r) + vs[j] * 0.004;
         r.rank = i;
-        if (r.cov < 0.04) return r;
-        if (!best || r.cov < best.cov) best = r;
+        if (!here || r.cov < here.cov) here = r;
+        if (r.cov < 0.002) break;
       }
+      if (here && here.cov < 0.04) return here;
+      if (here && (!best || here.cov < best.cov)) best = here;
       if (best && i >= mine.length - 1 && best.cov < 0.12) return best;
     }
     return best && best.cov < 0.3 ? best : null;
@@ -839,10 +868,11 @@
   function tap() {
     if (!actor || dragging) return;
     Snd.pop();
-    Bub.say(pick('tap'));
-    if (REDUCE || motion) { actor.blink(); return; }
+    var line = pick('tap');
+    if (REDUCE || motion) { Bub.say(line); actor.blink(); return; }
     var hang = perchState && perchState.res && perchState.res.geo === 'hang';
-    if (hang) { swing(14); return; }
+    if (hang) { Bub.say(line); swing(14); return; }
+    Bub.hide(); // she talks once she has landed, so the bubble is placed where she really is
     var y0 = actor.y, back = actor.poseName;
     actor.pose('jump', 120); actor.squash(0.12, 160);
     motion = anim(120, function (p) { var s = 0.12 * Math.sin(Math.PI * p * 0.5); actor.sx = 1 + s; actor.sy = 1 - s; }, function () {
@@ -851,11 +881,11 @@
       motion = anim(420, function (p) {
         actor.y = y0 - H * 4 * p * (1 - p);
         var st = 0.1 * Math.cos(Math.PI * p); actor.sy = 1 + Math.abs(st); actor.sx = 1 / Math.sqrt(1 + Math.abs(st));
-        Bub.place();
       }, function () {
         actor.y = y0; actor.sx = actor.sy = 1; motion = null;
         actor.pose(back === 'jump' ? 'idle' : back, 220);
         landSquash(0.16, 200);
+        Bub.say(line);
       });
     });
   }
@@ -1278,6 +1308,7 @@
       var Sr = rect(P.sec);
       var avoid = obstacleRects(P.sec, false);
       avoid.push(rect(P.logo.querySelector('svg') || P.logo));
+      $$('.card', P.sec).forEach(function (c) { var q = rect(c), o = box(q.left - 6, q.top - 6, q.right + 6, q.bottom + 6); o.w = 0.8; avoid.push(o); });
       var cs = getComputedStyle(b);
       if (cs.position !== 'absolute' && cs.position !== 'fixed') b.style.position = 'absolute';
       if (getComputedStyle(P.sec).position === 'static') P.sec.style.position = 'relative';
@@ -1392,7 +1423,7 @@
   W.NqWorld = W.W3World = {
     say: function (text) { if (actor && mode === 'companion') Bub.say(text); },
     celebrate: function () {
-      if (!actor || mode !== 'companion') return;
+      if (!actor || mode !== 'companion' || !actor.shown || dragging) return;
       Bub.say(pick('celebrate'));
       if (!REDUCE) { actor.play('cheer'); setTimeout(function () { if (perchState && perchState.res && !dragging) actor.pose(perchState.res.pose, 300); }, 2200); }
       Snd.boing();

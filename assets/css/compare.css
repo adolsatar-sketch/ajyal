@@ -12,7 +12,7 @@
 @font-face{font-family:CmpDisp;font-weight:500;font-display:swap;src:url(../fonts/alexandria-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 
 :root{
-  --bg:#F4F2EF;--panel:#FFFFFF;--frame:#F7F5F2;--frame2:#EDEAE6;--ink:#2B2927;--ink2:#4A4642;--mute:#77716B;--line:#E3DED8;--line2:#ECE8E3;
+  --bg:#F4F2EF;--panel:#FFFFFF;--frame:#F7F5F2;--frame2:#EDEAE6;--ink:#2B2927;--ink2:#4A4642;--mute:#6E6862;--line:#E3DED8;--line2:#ECE8E3;
   --r:22px;--top:64px;color-scheme:light;
   --f:CmpPlex,system-ui,sans-serif;--fd:CmpDisp,CmpPlex,system-ui,sans-serif;
   --i1:#1C5FAD;--i2:#44183D;
@@ -35,7 +35,7 @@ button{font-family:inherit}
 .crit{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:0 14px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
 .crit::-webkit-scrollbar{display:none}
 .crit a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 13.5px var(--f);color:var(--mute);text-decoration:none;padding:0 12px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
-.crit a b{font:500 11px var(--f);opacity:.6;font-feature-settings:"tnum"}
+.crit a b{font:500 11px var(--f);font-feature-settings:"tnum"}
 .crit a:hover{color:var(--ink);background:rgba(0,0,0,.04)}
 .crit a.on{background:var(--ink);color:#fff}
 .mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
@@ -143,7 +143,7 @@ blockquote{margin:0;padding:16px 20px;border-radius:14px;background:var(--frame)
 .pn[data-w="2"] .type{color:#44183D}
 .pn[data-w="2"] .t-h{font:800 29px/1.45 'Baloo Bhaijaan 2',var(--f)}
 .pn[data-w="2"] .t-b{font:400 16px/1.85 'Readex Pro',var(--f);color:#5C3A55}
-.pn[data-w="2"] .t-l{font:600 17px/1.6 'Fredoka',var(--f);direction:ltr;text-align:left;color:#2FB0A2}
+.pn[data-w="2"] .t-l{font:600 17px/1.6 'Fredoka',var(--f);direction:ltr;text-align:left;color:#44183D}
 .pn[data-w="2"] .g{font-family:'Baloo Bhaijaan 2';font-weight:800}
 .pn[data-w="2"] .gl{font-family:'Fredoka';font-weight:600;color:#F4574F}
 
@@ -190,7 +190,7 @@ blockquote{margin:0;padding:16px 20px;border-radius:14px;background:var(--frame)
 .scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-top:-9px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .scrub input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0}
-.steps li{font:500 12.5px/1.4 var(--f);color:#A39C95;display:flex;align-items:center;gap:7px;transition:color .3s}
+.steps li{font:500 12.5px/1.4 var(--f);color:#7A736C;display:flex;align-items:center;gap:7px;transition:color .3s}
 .steps li i{width:8px;height:8px;border-radius:50%;background:#D9D3CC;flex:none;transition:background .3s,transform .3s}
 .steps li.on{color:var(--ink)}
 .steps li.on i{background:var(--ink);transform:scale(1.2)}
@@ -218,7 +218,7 @@ blockquote{margin:0;padding:16px 20px;border-radius:14px;background:var(--frame)
 .pick button[aria-pressed=true] .ck svg{opacity:1}
 .note{max-width:820px;margin:18px auto 0;text-align:start}
 .note label{display:block;font:500 14px var(--f);color:var(--ink2);margin-bottom:6px}
-.note textarea{width:100%;min-height:104px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font:400 15.5px/1.7 var(--f);color:var(--ink);background:#fff;resize:vertical}
+.note textarea{width:100%;min-height:104px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font:400 16px/1.7 var(--f);color:var(--ink);background:#fff;resize:vertical}
 .note textarea:focus{outline:2px solid #2B2927;outline-offset:1px}
 .saved{min-height:24px;font-size:13px;color:var(--mute);margin-top:6px;transition:opacity .3s}
 .revisit{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
@@ -226,6 +226,7 @@ blockquote{margin:0;padding:16px 20px;border-radius:14px;background:var(--frame)
 .revisit a:hover{border-color:#C6BEB5}
 .revisit a i{width:8px;height:8px;border-radius:50%}
 footer.ft{border-top:1px solid var(--line);text-align:center;padding:22px 16px 30px;font-size:13px;color:var(--mute)}
+body.flip footer.ft{padding-bottom:96px}
 
 /* ---------- flip mode ---------- */
 body.flip .pair{grid-template-columns:minmax(0,760px);justify-content:center}
@@ -264,7 +265,7 @@ body.flip .flipbtn{transform:translateX(-50%);opacity:1;visibility:visible}
   .sw i{height:46px}
   .sw span{padding:6px 6px 8px;font-size:11px}
   .sw span b{font-size:11.5px}
-  .sw span small{display:none}
+  .sw span small:not(.pc){display:none}
   .type .big .g{font-size:52px}.type .big .gl{font-size:38px}
   .pn[data-w="1"] .t-h{font-size:24px}.pn[data-w="2"] .t-h{font-size:25px}
   .morph{padding:14px;border-radius:20px}

@@ -1,19 +1,19 @@
 /* World bar — shared by both identity presentations */
-.wb{position:fixed;z-index:90;bottom:16px;inset-inline-end:16px;font:500 13.5px/1.4 system-ui,sans-serif;direction:rtl}
+.wb{position:fixed;z-index:90;bottom:16px;inset-inline-end:16px;font-size:13.5px;font-weight:500;line-height:1.4;font-family:inherit;direction:rtl}
 .wb *{box-sizing:border-box}
-.wb .wb-main{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:8px 10px 8px 16px;color:#fff;background:var(--wb,#333);box-shadow:0 10px 30px rgba(0,0,0,.22);font:inherit;transition:transform .25s}
+.wb .wb-main{display:flex;align-items:center;gap:10px;min-height:44px;border:0;cursor:pointer;border-radius:999px;padding:8px 12px 8px 16px;color:#fff;background:var(--wb,#333);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 10px 30px rgba(0,0,0,.22);font:inherit;transition:transform .25s}
 .wb .wb-main:hover{transform:translateY(-2px)}
 .wb .wb-main i{width:11px;height:13px;border-radius:6px 6px 2px 2px;background:var(--wb2,#fff);flex:none}
 .wb .wb-main b{font-weight:600}
 .wb .wb-main svg{transition:transform .3s;opacity:.85}
 .wb.open .wb-main svg{transform:rotate(180deg)}
-.wb .wb-menu{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;min-width:240px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:8px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
-.wb.open .wb-menu{opacity:1;transform:none;pointer-events:auto}
+.wb .wb-menu{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;min-width:240px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:8px;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+.wb.open .wb-menu{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .25s,transform .25s,visibility 0s}
 .wb .wb-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#29262B}
 .wb .wb-menu a:hover,.wb .wb-menu a:focus-visible{background:#F3EFF2;outline:none}
 .wb .wb-menu a i{width:12px;height:14px;border-radius:6px 6px 2px 2px;flex:none}
 .wb .wb-menu a small{display:block;color:#6B6470;font-size:12px}
 .wb .wb-menu hr{border:0;border-top:1px solid #ECE6EB;margin:4px 6px}
 .wb .wb-main:focus-visible{outline:3px solid var(--wb2);outline-offset:2px}
-@media(max-width:520px){.wb{bottom:12px;inset-inline-end:12px}.wb .wb-main{padding:7px 9px 7px 13px;font-size:12.5px}.wb .wb-main .wb-long{display:none}}
+@media(max-width:520px){.wb{bottom:12px;inset-inline-end:12px}.wb .wb-main{padding:10px 12px 10px 14px;font-size:12.5px}.wb .wb-main .wb-long{display:none}}
 @media print{.wb{display:none}}

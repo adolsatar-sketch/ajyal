@@ -216,7 +216,7 @@
     s += box(392, 132, 'ملاحظات الطبيب', C.teal);
     s += '<rect x="32" y="538" width="214" height="104" rx="18" fill="' + C.cream + '"/><circle cx="220" cy="564" r="8" fill="' + C.sun + '"/>' + tx(204, 570, 'موعدنا القادم', { f: AR, s: 17, w: 700 });
     s += '<path d="M52 612H226" stroke="' + C.plum + '" stroke-opacity=".2" stroke-dasharray="2 5" stroke-width="1.4" stroke-linecap="round"/>';
-    s += '<path d="' + bowlFrame(262, 538, 226, 150, 18) + '" fill="none" stroke="' + C.coral + '" stroke-width="2" stroke-dasharray="6 6"/>' + tx(375, 600, 'ارسم ابتسامتك هنا', { f: AR, s: 15, w: 700, c: C.coral, a: 'm' });
+    s += '<path d="' + bowlFrame(262, 538, 226, 150, 18) + '" fill="none" stroke="' + C.coral + '" stroke-width="2" stroke-dasharray="6 6"/>' + tx(375, 600, 'ارسم ابتسامتك هنا', { f: AR, s: 15, w: 700, c: C.plum, a: 'm' });
     s += '<rect y="697" width="520" height="40" fill="' + C.plum + '"/>';
     s += phones(260, 723, 13, C.cream, C.sun);
     s += '</g></svg>';

@@ -102,8 +102,30 @@ function buildDraw(el, id, t) {
   var L = A.L[id], v = L.vb, mid = uid('m'), st = A.STROKES[id] || [];
   var body = t ? A.paint(L.b, t) : L.b;
   var mk = '', dots = [];
-  st.forEach(function (s, i) {
+  /* the ي tooth is written in the same breath as the jeem and its baseline: fold its short
+     vertical stroke into the baseline stroke as an up-and-back spur at the tooth's x, so the
+     tooth appears the moment the pen passes it (never after the final alef or the lam) */
+  var list = st.map(function (s) { return { d: s.d, w: s.w, token: s.token, dot: s.dot }; });
+  list.forEach(function (s, i) {
+    var m = s.token === 'ar' && /^M([\d.]+) ([\d.]+)L\1 ([\d.]+)$/.exec(s.d || '');
+    if (!m || i === 0) return;
+    var x = +m[1], top = Math.min(+m[2], +m[3]);
+    for (var k = i - 1; k >= 0; k--) {
+      var p = list[k]; if (p.token !== 'ar' || !p.d) continue;
+      var re = /([\d.]+) ([\d.]+)L([\d.]+) \2(?=[^\d.]|$)/g, hit;
+      while ((hit = re.exec(p.d))) {
+        var x0 = +hit[1], y = +hit[2], x1 = +hit[3];
+        if (Math.min(x0, x1) < x && x < Math.max(x0, x1) && y > top) {
+          p.d = p.d.slice(0, hit.index) + x0 + ' ' + y + 'L' + x + ' ' + y + 'L' + x + ' ' + top + 'L' + x + ' ' + y + 'L' + x1 + ' ' + y + p.d.slice(hit.index + hit[0].length);
+          s.merged = true; break;
+        }
+      }
+      if (s.merged) break;
+    }
+  });
+  list.forEach(function (s, i) {
     if (s.dot) { dots.push(s); return; }
+    if (s.merged) return;
     mk += '<path data-i="' + i + '" data-tk="' + s.token + '" d="' + s.d + '" fill="none" stroke="#fff" stroke-width="' + (s.w * 1.55).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" opacity="0"/>';
   });
   el.innerHTML = '<svg viewBox="' + v.join(' ') + '" role="img" aria-label="' + esc(id === 'ar' ? 'أجيال' : 'أجيال AJYAL — طب أسنان الأطفال') + '"><defs><mask id="' + mid + '" maskUnits="userSpaceOnUse" x="' + (v[0] - 50) + '" y="' + (v[1] - 50) + '" width="' + (v[2] + 100) + '" height="' + (v[3] + 100) + '">' + mk + '</mask></defs><g class="ink" mask="url(#' + mid + ')">' + body + '</g><g class="dots"></g></svg>';
@@ -136,15 +158,18 @@ function drawOn(el, id, t, o) {
   if (d.ds) d.ds.style.opacity = 0;
   var ar = d.strokes.filter(function (p) { return p.dataset.tk === 'ar' || p.dataset.tk === 'hz'; });
   var la = d.strokes.filter(function (p) { return !(p.dataset.tk === 'ar' || p.dataset.tk === 'hz'); });
+  var lastStart = 0, lastDur = 0;
   function run(list, gapF, sp) {
     list.forEach(function (p) {
       var len = p.getTotalLength ? p.getTotalLength() : 300, dur = Math.max(180, len / sp);
       anims.push(p.animate([{ strokeDashoffset: '1', opacity: 1 }, { strokeDashoffset: '0', opacity: 1 }], { duration: dur, delay: at, easing: ease, fill: 'both' }));
+      lastStart = at; lastDur = dur;
       at += dur * gapF;
     });
   }
   run(ar, 0.82, speed);
-  at += 60;
+  /* the dots drop in while the lam is being finished, so the word is never left dotless for long */
+  at = Math.max(lastStart + lastDur * 0.45, at - 120);
   d.dots.forEach(function (g, i) {
     anims.push(g.animate([{ opacity: 0, transform: 'translateY(-90px) scale(.6)' }, { opacity: 1, transform: 'translateY(0) scale(1.12,.86)', offset: 0.55 }, { transform: 'translateY(-16px) scale(.96,1.05)', offset: 0.78 }, { opacity: 1, transform: 'none' }], { duration: 620, delay: at + i * 110, easing: 'ease-out', fill: 'both' }));
   });
@@ -317,7 +342,7 @@ var TR = [['color', 'الألوان الكاملة', 'على الكريمي أو
     list.forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = x[0];
       if (role === 'tab') b.setAttribute('role', 'tab');
-      if (key === 't') { var bgc = A.T[x[0]].bg, fg = A.T[x[0]].ar; b.innerHTML = '<span class="sw" style="background:' + bgc + ';box-shadow:inset 0 0 0 3px ' + bgc + ',inset 0 0 0 12px ' + fg + '"></span>' + x[1]; }
+      if (key === 't') { var T = A.T[x[0]]; b.innerHTML = '<span class="sw tr" style="background:conic-gradient(' + T.ar + ' 0 50%,' + T.a + ' 0 66%,' + T.j + ' 0 83%,' + T.yal + ' 0) content-box,' + T.bg + '"></span>' + x[1]; }
       else b.textContent = x[1];
       b.onclick = function () { sel[key] = x[0]; render(); };
       box.appendChild(b);
@@ -351,7 +376,12 @@ var TR = [['color', 'الألوان الكاملة', 'على الكريمي أو
 
 /* ================= s4 COLOURS ================= */
 function hex2rgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+/* press builds for coated stock, converted from sRGB with an ICC profile (relative colorimetric),
+   not the naive RGB→CMYK formula */
+var CMYK = { '#44183D': [68, 85, 51, 71], '#F4574F': [0, 85, 76, 0], '#FDB022': [0, 36, 100, 0], '#2FB0A2': [76, 7, 46, 0], '#FCF6EF': [1, 3, 5, 0], '#FFFFFF': [0, 0, 0, 0] };
 function cmyk(rgb) {
+  var h = '#' + rgb.map(function (c) { return ('0' + c.toString(16)).slice(-2); }).join('').toUpperCase();
+  if (CMYK[h]) return CMYK[h];
   var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255, k = 1 - Math.max(r, g, b);
   if (k >= 1) return [0, 0, 0, 100];
   return [(1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k].map(function (x) { return Math.round(x * 100); });
@@ -379,9 +409,11 @@ var SW = [['plum', 'البرقوقي', 'Plum Ink', 'الحروف العربية�
   $('#prop').innerHTML = P.map(function (p) { var dark = p[0] === 'plum'; return '<div style="flex:' + p[1] + ';background:' + C[p[0]] + ';color:' + (dark ? C.cream : C.plum) + '">' + p[1] + '%</div>'; }).join('');
   var PAIRS = [['plum', 'cream'], ['plum', 'white'], ['cream', 'plum'], ['plum', 'sun'], ['sun', 'plum'], ['plum', 'teal'], ['white', 'coral'], ['white', 'teal'], ['coral', 'cream'], ['teal', 'cream'], ['sun', 'cream'], ['coral', 'plum']];
   var NM = { plum: 'البرقوقي', cream: 'الكريمي', white: 'الأبيض', sun: 'المشمس', teal: 'الفيروزي', coral: 'المرجاني' };
+  /* the small «على …» line is body-size text: always set it in the best-contrast ink for that ground */
+  function smallInk(bg) { var g = C[bg]; if (ratio(C.plum, g) >= 4.5) return C.plum; if (ratio(C.cream, g) >= 4.5) return C.cream; return '#33122E'; }
   $('#contrast').innerHTML = PAIRS.map(function (p) {
     var r = ratio(C[p[0]], C[p[1]]), v = r >= 7 ? 'كل النصوص · AAA' : r >= 4.5 ? 'كل النصوص · AA' : r >= 3 ? 'عناوين كبيرة فقط' : 'أشكال فقط';
-    return '<div class="cp rv" style="background:' + C[p[1]] + ';color:' + C[p[0]] + (p[1] === 'cream' || p[1] === 'white' ? ';border:1px solid var(--line)' : '') + '"><div class="s">' + NM[p[0]] + '<small>على ' + NM[p[1]] + '</small></div><div class="r"><b dir="ltr">' + r.toFixed(1) + ':1</b><span>' + v + '</span></div></div>';
+    return '<div class="cp rv" style="background:' + C[p[1]] + ';color:' + C[p[0]] + (p[1] === 'cream' || p[1] === 'white' ? ';border:1px solid var(--line)' : '') + '"><div class="s">' + NM[p[0]] + '<small style="color:' + smallInk(p[1]) + '">على ' + NM[p[1]] + '</small></div><div class="r"><b dir="ltr">' + r.toFixed(1) + ':1</b><span>' + v + '</span></div></div>';
   }).join('');
 })();
 
@@ -429,13 +461,20 @@ function rawSVG(id, inner, pad, extra) {
 
   /* do / don't */
   var mk = A.L.mark, body = mk.b, mv = mk.vb;
-  var photo = 'background:url(assets/img/sign-current.jpg) 38% 42%/260% auto';
+  /* a busy, logo-free "photo" (soft out-of-focus colour blobs), drawn here so no other mark ever sits behind the logo */
+  function busy(seed) {
+    var R = seed, rnd = function () { R = (R * 1664525 + 1013904223) % 4294967296; return R / 4294967296; };
+    var cols = ['#3F7FC9', '#E9C46A', '#7BB661', '#D9486B', '#5B3A8C', '#F29E4C', '#2A9D8F', '#B5D2EE', '#8C5A3C', '#F2F2F2'], fid = uid('bz'), out = '';
+    for (var i = 0; i < 34; i++) out += '<circle cx="' + Math.round(rnd() * 400) + '" cy="' + Math.round(rnd() * 330) + '" r="' + Math.round(18 + rnd() * 62) + '" fill="' + cols[i % cols.length] + '" opacity="' + (0.55 + rnd() * 0.45).toFixed(2) + '"/>';
+    return '<svg class="bz" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="' + fid + '" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="400" height="330" fill="#9A8F86"/><g filter="url(#' + fid + ')">' + out + '</g></svg>';
+  }
+  var photo = 'background:#9A8F86';
   var DD = [
     [1, 'على الكريمي', 'الألوان الكاملة على أرضيتها.', C.cream, A.svg('mark', { t: 'color' })],
     [1, 'معكوس على البرقوقي', 'الحروف كريمية والألوان كما هي.', C.plum, A.svg('mark', { t: 'rev' })],
     [1, 'لون واحد على لون', 'الأبيض على الفيروزي.', C.teal, A.svg('mark', { t: 'white' })],
     [1, 'على صورة داخل لوح', 'لوح كريمي يحمي الشعار من الصورة.', '', '<div style="background:' + C.cream + ';border-radius:18px;padding:12%">' + A.svg('mark', { t: 'color' }) + '</div>', photo],
-    [0, 'لا تمطّ الشعار', 'النِّسَب ثابتة دائماً.', C.cream, rawSVG('mark', '<g transform="translate(' + mv[2] / 2 + ' ' + mv[3] / 2 + ') scale(1.32 .72) translate(' + (-mv[2] / 2) + ' ' + (-mv[3] / 2) + ')">' + A.paint(body, 'color') + '</g>', 40)],
+    [0, 'لا تمطّ الشعار', 'النِّسَب ثابتة دائماً.', C.cream, rawSVG('mark', '<g transform="translate(' + mv[2] / 2 + ' ' + mv[3] / 2 + ') scale(1.24 .72) translate(' + (-mv[2] / 2) + ' ' + (-mv[3] / 2) + ')">' + A.paint(body, 'color') + '</g>', Math.round(mv[2] * 0.14))],
     [0, 'لا تغيّر الألوان', 'لكل حرف لونه المحدّد.', C.cream, rawSVG('mark', paintMap(body, { ar: C.teal, hz: C.coral, dot: C.sun, dt: C.teal, a: C.plum, j: C.teal, yal: C.coral }))],
     [0, 'لا تُدِر الشعار', 'يبقى على خطّ أفقي.', C.cream, rawSVG('mark', '<g transform="rotate(-14 ' + mv[2] / 2 + ' ' + mv[3] / 2 + ')">' + A.paint(body, 'color') + '</g>', 70)],
     [0, 'لا تحوّله إلى خطوط', 'الحروف مصمتة دائماً.', C.cream, rawSVG('mark', A.paint(body, 'color').replace(/fill="(#[0-9A-Fa-f]{6})"/g, 'fill="none" stroke="$1" stroke-width="9"'), 10)],
@@ -452,7 +491,7 @@ function rawSVG(id, inner, pad, extra) {
     return out + '<g clip-path="url(#w2bkL)">' + p + '</g>';
   }
   $('#dd').innerHTML = DD.map(function (d) {
-    return '<figure class="' + (d[0] ? 'yes' : 'no') + ' rv"><div class="g" style="' + (d[5] || 'background:' + d[3]) + '"><div class="lg">' + d[4] + '</div></div><figcaption><i>' + (d[0] ? ICON.yes : ICON.no) + '</i><span><b>' + d[1] + '</b>' + d[2] + '</span></figcaption></figure>';
+    return '<figure class="' + (d[0] ? 'yes' : 'no') + ' rv"><div class="g" style="' + (d[5] || 'background:' + d[3]) + '">' + (d[5] ? busy(d[0] ? 11 : 29) : '') + '<div class="lg">' + d[4] + '</div></div><figcaption><i>' + (d[0] ? ICON.yes : ICON.no) + '</i><span><b>' + d[1] + '</b>' + d[2] + '</span></figcaption></figure>';
   }).join('');
   /* the "moved dots" tile: make the coral dot visible again with its colour */
   $$('#dd .aj-dot-moved').forEach(function (p) { p.setAttribute('fill', C.coral); });
@@ -501,34 +540,38 @@ function rawSVG(id, inner, pad, extra) {
 
   /* motion demo */
   var ms = $('.lg', $('#mStage')), mb = $('#mBtns');
+  /* the Arabic word always moves as ONE connected unit (never sliced); AJYAL letters hop one by one;
+     when a demo ends the stage is swapped back to the clean lockup */
   function lettered() {
-    var L = A.L.mark, b = A.paint(L.b, 'rev'), v = L.vb, out = '<svg viewBox="' + v.join(' ') + '" role="img" aria-label="أجيال AJYAL" style="overflow:visible"><defs>';
-    var AR = [[860, 1100], [590, 860], [410, 590], [290, 410], [0, 290]];
-    AR.forEach(function (c, i) { out += '<clipPath id="w2ml' + i + '"><rect x="' + c[0] + '" y="-20" width="' + (c[1] - c[0]) + '" height="650"/></clipPath>'; });
-    out += '</defs>';
+    var L = A.L.mark, b = A.paint(L.b, 'rev'), v = L.vb, out = '<svg viewBox="' + v.join(' ') + '" role="img" aria-label="أجيال AJYAL" style="overflow:visible">';
     var noDots = b.replace(/<path class="aj-dot"[^>]*\/>/, '').replace(/<path class="aj-dt"[^>]*\/>/, '');
     var arOnly = noDots.replace(/<path class="aj-(a|j|yal)"[^>]*\/>/g, '');
-    AR.forEach(function (c, i) { out += '<g class="lt" style="transform-origin:' + ((c[0] + c[1]) / 2) + 'px 460px"><g clip-path="url(#w2ml' + i + ')">' + arOnly + '</g></g>'; });
-    (b.match(/<path class="aj-(a|j|yal)"[^>]*\/>/g) || []).forEach(function (p) { out += '<g class="lt" style="transform-box:fill-box;transform-origin:50% 100%">' + p + '</g>'; });
     var dm = b.match(/<path class="aj-dot"[^>]*\/>/), tm = b.match(/<path class="aj-dt"[^>]*\/>/);
-    out += '<g class="dt">' + (tm ? tm[0] : '') + '</g><g class="dt">' + (dm ? dm[0] : '') + '</g>';
+    out += '<g class="arw" style="transform-origin:' + (v[2] / 2) + 'px 500px">' + arOnly + '<g class="dt">' + (tm ? tm[0] : '') + '</g><g class="dt">' + (dm ? dm[0] : '') + '</g></g>';
+    (b.match(/<path class="aj-(a|j|yal)"[^>]*\/>/g) || []).forEach(function (p) { out += '<g class="lt" style="transform-box:fill-box;transform-origin:50% 100%">' + p + '</g>'; });
     return out + '</svg>';
   }
-  var MODES = [['write', 'الكتابة'], ['bounce', 'القفزة'], ['dots', 'النقطة']], cm = 'write';
+  var MODES = [['write', 'الكتابة'], ['bounce', 'القفزة'], ['dots', 'النقطة']], cm = 'write', runId = 0;
+  function settle(id, anims) {
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () { if (id === runId) ms.innerHTML = A.svg('mark', { t: 'rev' }); }, function () {});
+  }
   function play(m) {
-    cm = m; $$('button', mb).forEach(function (b, i) { b.setAttribute('aria-pressed', MODES[i][0] === m ? 'true' : 'false'); });
+    cm = m; runId += 1; var id = runId, anims = [];
+    $$('button', mb).forEach(function (b, i) { b.setAttribute('aria-pressed', MODES[i][0] === m ? 'true' : 'false'); });
     if (RM) { ms.innerHTML = A.svg('mark', { t: 'rev' }); return; }
     if (m === 'write') { drawOn(ms, 'mark', 'rev', { speed: 1.1 }); return; }
     ms.innerHTML = lettered();
     if (m === 'bounce') {
+      anims.push($('.arw', ms).animate([{ transform: 'translateY(0)' }, { transform: 'translateY(0) scale(1.03,.95)', offset: 0.14 }, { transform: 'translateY(-64px) scale(.98,1.03)', offset: 0.42 }, { transform: 'translateY(0) scale(1.04,.94)', offset: 0.66 }, { transform: 'translateY(-10px)', offset: 0.82 }, { transform: 'translateY(0)' }], { duration: 760, delay: 120, easing: 'ease-in-out' }));
       $$('.lt', ms).forEach(function (g, i) {
-        g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-70px) scale(1.04,.97)', offset: 0.35 }, { transform: 'translateY(0) scale(1.08,.9)', offset: 0.62 }, { transform: 'translateY(-12px)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 640, delay: 120 + i * 95, easing: 'ease-in-out' });
+        anims.push(g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-60px) scale(1.04,.97)', offset: 0.35 }, { transform: 'translateY(0) scale(1.08,.9)', offset: 0.62 }, { transform: 'translateY(-10px)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 600, delay: 560 + i * 95, easing: 'ease-in-out' }));
       });
     } else {
       $$('.dt', ms).forEach(function (g, i) {
-        g.animate([{ transform: 'translateY(-420px)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'translateY(0)', offset: 0.6, easing: 'ease-out' }, { transform: 'translateY(-60px)', offset: 0.8, easing: 'ease-in' }, { transform: 'translateY(0)' }], { duration: 900, delay: 150 + i * 260, easing: 'ease-in', fill: 'backwards' });
+        anims.push(g.animate([{ transform: 'translateY(-420px)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'translateY(0)', offset: 0.6, easing: 'ease-out' }, { transform: 'translateY(-60px)', offset: 0.8, easing: 'ease-in' }, { transform: 'translateY(0)' }], { duration: 900, delay: 150 + i * 260, easing: 'ease-in', fill: 'backwards' }));
       });
     }
+    settle(id, anims);
   }
   MODES.forEach(function (m) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = m[1]; b.style.background = ''; b.onclick = function () { play(m[0]); }; mb.appendChild(b); });
   ms.innerHTML = A.svg('mark', { t: 'rev' });
@@ -540,14 +583,16 @@ function rawSVG(id, inner, pad, extra) {
 (function apps() {
   /* before / after slider */
   var ba = $('#ba'), rng = $('input', ba), aft = $('.after', ba), h = $('.h', ba);
-  function set(v) { aft.style.clipPath = 'inset(0 0 0 ' + v + '%)'; h.style.left = v + '%'; }
+  /* range runs left-to-right (direction:ltr in css) so the handle follows the finger; reading
+     right-to-left, «قبل» sits on the right and the new sign is revealed from the left */
+  function set(v) { v = +v; aft.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; h.style.left = v + '%'; }
   rng.oninput = function () { set(rng.value); }; set(50);
   var AP = [
-    ['post', 'منشور إنستغرام', 'رحلة الزيارة خطوة خطوة: عنوان كبير بخطّ العناوين، ونقاط ملوّنة للتعداد، والشعار الأفقي في الأسفل.', '1080×1350 بكسل · (4:5)', ''],
-    ['story', 'قصة إنستغرام', 'أرضية برقوقية وإطار الكأس يحمل رسومات الأطفال، مع سؤال يدعو الأهل للمشاركة.', '1080×1920 بكسل · (9:16)', 'tall'],
-    ['avatar', 'الصورة الشخصية', 'الأيقونة «أجـ» على الكريمي داخل حلقة مشمسة، وأغلفة القصص المثبّتة من قطع الحروف.', '400×400 بكسل · دائرة', ''],
-    ['card', 'بطاقة موعد — الوجه والظهر', 'الوجه كريمي للكتابة بخط اليد، والظهر مرجاني بنمط الحروف والشعار الكريمي.', '85×55 مم · ورق 350 غ مطفي · زوايا 3 مم', 'wide'],
-    ['sheet', 'ورقة ما بعد الزيارة A5', 'مساحات يكتب فيها الطبيب ما قام به وملاحظاته، وإطار كأس صغير يرسم فيه الطفل ابتسامته.', '148×210 مم · ورق 120 غ', ''],
+    ['post', 'منشور إنستغرام', 'رحلة الزيارة خطوة خطوة: عنوان كبير بخطّ العناوين، ونقاط ملوّنة للتعداد، والشعار الأفقي في الأسفل.', '<bdi dir="ltr">1080×1350</bdi> بكسل · <bdi dir="ltr">4:5</bdi>', ''],
+    ['story', 'قصة إنستغرام', 'أرضية برقوقية وإطار الكأس يحمل رسومات الأطفال، مع سؤال يدعو الأهل للمشاركة.', '<bdi dir="ltr">1080×1920</bdi> بكسل · <bdi dir="ltr">9:16</bdi>', 'tall'],
+    ['avatar', 'الصورة الشخصية', 'الأيقونة «أجـ» على الكريمي داخل حلقة مشمسة، وأغلفة القصص المثبّتة من قطع الحروف.', '<bdi dir="ltr">400×400</bdi> بكسل · دائرة', ''],
+    ['card', 'بطاقة موعد — الوجه والظهر', 'الوجه كريمي للكتابة بخط اليد، والظهر مرجاني بنمط الحروف والشعار الكريمي.', '<bdi dir="ltr">85×55</bdi> مم · ورق 350 غ مطفي · زوايا 3 مم', 'wide'],
+    ['sheet', 'ورقة ما بعد الزيارة A5', 'مساحات يكتب فيها الطبيب ما قام به وملاحظاته، وإطار كأس صغير يرسم فيه الطفل ابتسامته.', '<bdi dir="ltr">148×210</bdi> مم · ورق 120 غ', ''],
     ['folder', 'ملف الطفل', 'غلاف برقوقي بنمط الحروف في الأسفل، وبطاقة كريمية للاسم ورقم الملف.', 'A4 · كرتون 300 غ · سلوفان مطفي', ''],
     ['scrubs', 'زي الطاقم الطبي', 'قميص فيروزي بتطريز الأيقونة على الصدر، وAJYAL على الجيب بخيط كريمي ونقطة مرجانية.', 'تطريز 60 مم · خيطان', ''],
     ['polo', 'قميص البولو', 'برقوقي بتطريز الشعار الأفقي المعكوس على الصدر الأيسر، لفريق الاستقبال.', 'تطريز عرض 80 مم · 4 خيوط', '']
@@ -559,16 +604,17 @@ function rawSVG(id, inner, pad, extra) {
 
 /* ================= s9 FILES ================= */
 function paletteSVG() {
-  var s = '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640"><title>أجيال — لوحة الألوان</title><rect width="1200" height="640" fill="#FFFFFF"/>';
-  s += '<text x="1140" y="80" font-family="Baloo Bhaijaan 2, sans-serif" font-weight="800" font-size="40" fill="#44183D" text-anchor="end" direction="rtl">أجيال بحروفها — الألوان</text>';
+  var s = '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" direction="ltr"><title>أجيال — لوحة الألوان</title><rect width="1200" height="640" fill="#FFFFFF"/>';
+  s += '<text x="1140" y="80" font-family="Baloo Bhaijaan 2, sans-serif" font-weight="800" font-size="40" fill="#44183D" text-anchor="start" direction="rtl">أجيال بحروفها — الألوان</text>';
   SW.forEach(function (w, i) {
     var x = 1140 - (i + 1) * 216 + 16, h = C[w[0]], rgb = hex2rgb(h), k = cmyk(rgb);
     s += '<rect x="' + x + '" y="120" width="200" height="300" rx="24" fill="' + h + '"' + (w[0] === 'cream' ? ' stroke="#EBDFD3" stroke-width="2"' : '') + '/>';
-    s += '<text x="' + (x + 200) + '" y="470" font-family="Baloo Bhaijaan 2, sans-serif" font-weight="700" font-size="26" fill="#44183D" text-anchor="end" direction="rtl">' + w[1] + '</text>';
-    s += '<text x="' + x + '" y="510" font-family="Fredoka, sans-serif" font-size="18" fill="#44183D">' + h + '</text>';
-    s += '<text x="' + x + '" y="540" font-family="Fredoka, sans-serif" font-size="16" fill="#6E4D66">RGB ' + rgb.join(' ') + '</text>';
-    s += '<text x="' + x + '" y="568" font-family="Fredoka, sans-serif" font-size="16" fill="#6E4D66">CMYK ' + k.join(' ') + '</text>';
+    s += '<text x="' + (x + 200) + '" y="470" font-family="Baloo Bhaijaan 2, sans-serif" font-weight="700" font-size="26" fill="#44183D" text-anchor="start" direction="rtl">' + w[1] + '</text>';
+    s += '<text x="' + x + '" y="510" font-family="Fredoka, sans-serif" font-size="18" direction="ltr" text-anchor="start" fill="#44183D">' + h + '</text>';
+    s += '<text x="' + x + '" y="540" font-family="Fredoka, sans-serif" font-size="16" direction="ltr" text-anchor="start" fill="#6E4D66">RGB ' + rgb.join(' ') + '</text>';
+    s += '<text x="' + x + '" y="568" font-family="Fredoka, sans-serif" font-size="16" direction="ltr" text-anchor="start" fill="#6E4D66">CMYK ' + k.join(' ') + '</text>';
   });
+  s += '<text x="1140" y="616" font-family="Readex Pro, sans-serif" font-size="16" fill="#6E4D66" text-anchor="start" direction="rtl">قيم CMYK للطباعة على الورق المطلي.</text>';
   return s + '</svg>\n';
 }
 function asFile(svgStr) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + svgStr.replace(/ role="img"/, '').replace(/ aria-label="[^"]*"/, '') + '\n'; }
@@ -581,16 +627,16 @@ function asFile(svgStr) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + sv
     return zip(fs);
   }
   var FL = [
-    ['pack', 'حزمة الشعار الكاملة', 'كل الصيغ التسع بكل المعالجات الست، ملفات SVG بألوان ثابتة.', A.svg('markD', { t: 'color' }), function () { dl('ajyal-identity-2_logo-pack.zip', pack()); }, function () {
+    ['pack', 'حزمة الشعار الكاملة', 'الصيغ الثماني ونقطة أجيال وحدها بكل المعالجات الست، مع لوحة الألوان. ملفات SVG بألوان ثابتة.', A.svg('markD', { t: 'color' }), function () { dl('ajyal-identity-2_logo-pack.zip', pack()); }, function () {
       openLB('حزمة الشعار الكاملة', '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">' + A.ids.map(function (id) { return A.treatments.map(function (t) { return '<div style="background:' + A.T[t].bg + ';border:1px solid #EBDFD3;border-radius:14px;padding:14px;display:grid;place-items:center;aspect-ratio:1">' + A.svg(id, { t: t }) + '</div>'; }).join(''); }).join('') + '</div>');
-    }, A.ids.length * A.treatments.length + ' ملفاً · ZIP'],
+    }, (A.ids.length * A.treatments.length + 1) + ' ملفاً · ZIP'],
     ['main', 'الشعار الرئيسي', 'الرئيسي مع الوصف بالألوان الكاملة.', A.svg('markD', { t: 'color' }), function () { dl('ajyal-2_markD_color.svg', A.file('markD', 'color')); }, function () { openLB('الشعار الرئيسي', A.svg('markD', { t: 'color', pad: 1 })); }, 'SVG'],
     ['hz', 'الشعار الأفقي', 'للترويسة واللافتات العريضة.', A.svg('Hd', { t: 'color' }), function () { dl('ajyal-2_Hd_color.svg', A.file('Hd', 'color')); }, function () { openLB('الشعار الأفقي', A.svg('Hd', { t: 'color', pad: 1 })); }, 'SVG'],
     ['icon', 'الأيقونة', 'للصورة الشخصية وأيقونة التطبيق.', A.svg('icon', { t: 'rev', bg: true }), function () { dl('ajyal-2_icon_rev.svg', A.file('icon', 'rev')); }, function () { openLB('الأيقونة', '<div style="max-width:360px;margin:0 auto">' + A.svg('icon', { t: 'rev', bg: true }) + '</div>'); }, 'SVG'],
     ['pal', 'لوحة الألوان', 'الألوان الخمسة مع HEX وRGB وCMYK.', paletteSVG().replace(/^<\?xml[^>]*>\n/, ''), function () { dl('ajyal-2_palette.svg', paletteSVG()); }, function () { openLB('لوحة الألوان', paletteSVG().replace(/^<\?xml[^>]*>\n/, '')); }, 'SVG'],
-    ['post', 'قالب المنشور', 'منشور 4:5 جاهز للتعديل.', M('post', { flat: true }), function () { dl('ajyal-2_post-template.svg', asFile(M('post', { flat: true }))); }, function () { openLB('قالب المنشور', '<div style="max-width:480px;margin:0 auto">' + M('post', { flat: true }) + '</div>'); }, 'SVG · 1080×1350'],
-    ['story', 'قالب القصة', 'قصة 9:16 جاهزة للتعديل.', M('story', { flat: true }), function () { dl('ajyal-2_story-template.svg', asFile(M('story', { flat: true }))); }, function () { openLB('قالب القصة', '<div style="max-width:380px;margin:0 auto">' + M('story', { flat: true }) + '</div>'); }, 'SVG · 1080×1920'],
-    ['card', 'بطاقة الموعد', 'الوجه والظهر في ملفين.', M('card-front'), function () { dl('ajyal-2_card-front.svg', asFile(M('card-front'))); setTimeout(function () { dl('ajyal-2_card-back.svg', asFile(M('card-back'))); }, 600); }, function () { openLB('بطاقة الموعد', '<div style="display:grid;gap:16px;max-width:560px;margin:0 auto">' + M('card-front') + M('card-back') + '</div>'); }, 'SVG · 85×55 مم']
+    ['post', 'قالب المنشور', 'منشور 4:5 جاهز للتعديل.', M('post', { flat: true }), function () { dl('ajyal-2_post-template.svg', asFile(M('post', { flat: true }))); }, function () { openLB('قالب المنشور', '<div style="max-width:480px;margin:0 auto">' + M('post', { flat: true }) + '</div>'); }, 'SVG · <bdi dir="ltr">1080×1350</bdi>'],
+    ['story', 'قالب القصة', 'قصة 9:16 جاهزة للتعديل.', M('story', { flat: true }), function () { dl('ajyal-2_story-template.svg', asFile(M('story', { flat: true }))); }, function () { openLB('قالب القصة', '<div style="max-width:380px;margin:0 auto">' + M('story', { flat: true }) + '</div>'); }, 'SVG · <bdi dir="ltr">1080×1920</bdi>'],
+    ['card', 'بطاقة الموعد', 'الوجه والظهر في ملفين.', M('card-front'), function () { dl('ajyal-2_card-front.svg', asFile(M('card-front'))); setTimeout(function () { dl('ajyal-2_card-back.svg', asFile(M('card-back'))); }, 600); }, function () { openLB('بطاقة الموعد', '<div style="display:grid;gap:16px;max-width:560px;margin:0 auto">' + M('card-front') + M('card-back') + '</div>'); }, 'SVG · <bdi dir="ltr">85×55</bdi> مم']
   ];
   var box = $('#files');
   FL.forEach(function (f) {

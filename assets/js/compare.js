@@ -12,7 +12,7 @@
   B1.mount();
   var vars = function (t) { return Object.keys(B1.T[t]).map(function (k) { return k + ':' + B1.T[t][k]; }).join(';'); };
   var st = document.createElement('style');
-  st.textContent = '.t-color{' + vars('color') + '}';
+  st.textContent = '.t-color{' + vars('color') + '}.t-rev{' + vars('rev') + '}';
   document.head.appendChild(st);
   var defs = document.createElementNS(NS, 'svg');
   defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.setAttribute('aria-hidden', 'true');
@@ -30,16 +30,126 @@
   $$('[data-b1i]').forEach(function (e) { e.innerHTML = b1(e.dataset.b1i, e.dataset.t); });
   $$('[data-aj]').forEach(function (e) { e.innerHTML = aj(e.dataset.aj, e.dataset.t); });
 
+  /* the identity-2 app icon carries its own app-icon margin; crop it to the letters with the same
+     margin ratio as the identity-1 symbol, so both icons get the same room at every size */
+  (function () {
+    var m = document.createElement('div');
+    m.style.cssText = 'position:absolute;left:-9999px;top:0;width:100px;height:100px;visibility:hidden';
+    m.innerHTML = aj('icon');
+    document.body.appendChild(m);
+    var bb = null;
+    try { bb = m.firstChild.getBBox(); } catch (e) {}
+    document.body.removeChild(m);
+    if (!bb || !bb.width) return;
+    var side = Math.max(bb.width, bb.height) / 0.915, cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+    var vb = [cx - side / 2, cy - side / 2, side, side].map(function (n) { return Math.round(n * 10) / 10; }).join(' ');
+    $$('[data-aj="icon"] > svg').forEach(function (sv) { sv.setAttribute('viewBox', vb); });
+  })();
+
+  /* ---------- the shared brief: both identities show the same post and the same story ---------- */
+  var STEPS = [['الاستقبال', 'نرحّب بطفلك وبأهله أولاً'],
+    ['التعارف', 'الطبيب يعرّف بنفسه ويشرح ما سيحدث'],
+    ['الطمأنينة', 'نحتوي الخوف بهدوء وصبر'],
+    ['فرحة الخروج', 'نودّعه بكلمة تشجيع']];
+
+  /* identity 1 versions of that brief: Rubik, the identity-1 palette, its notch frame, root divider and tooth outline */
+  function i1Mocks() {
+    var C = { blue: '#1C5FAD', green: '#2F8A47', orange: '#F2A33C', navy: '#13235B', cream: '#FBF6EA', sky: '#EAF3FC', soft: '#46567A' };
+    var RUB = 'Rubik,system-ui,sans-serif';
+    var TOOTH = 'M33 122C24 122 22 110 20 96C18 80 9 70 9 52C9 33 19 19 36 19C46 19 54 24 60 32C66 24 74 19 84 19C101 19 111 33 111 52C111 70 102 80 100 96C98 110 96 122 87 122';
+    var r = function (n) { return Math.round(n * 10) / 10; };
+    function tx(x, y, str, o) {
+      o = o || {};
+      var anc = o.a === 'm' ? 'middle' : 'start';
+      return '<text x="' + r(x) + '" y="' + r(y) + '" font-family="' + RUB + '" font-size="' + (o.s || 20) + '" font-weight="' + (o.w || 500) + '" fill="' + (o.c || C.navy) + '" text-anchor="' + anc + '" direction="' + (o.ltr ? 'ltr' : 'rtl') + '">' + str + '</text>';
+    }
+    function tooth(x, y, sc, op) {
+      return '<path d="' + TOOTH + '" transform="translate(' + x + ' ' + y + ') scale(' + sc + ')" fill="none" stroke="' + C.blue + '" stroke-opacity="' + op + '" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    function lockup(id, t, x, y, w) {
+      var d = B1.DIMS[id];
+      return '<g class="t-' + t + '"><use href="#' + id + '" x="' + r(x) + '" y="' + r(y) + '" width="' + r(w) + '" height="' + r(w * d[1] / d[0]) + '"/></g>';
+    }
+    /* the root divider: a line that dips at the notch, with the child's orange dot on it */
+    function divider(x, y, w) {
+      var k = w / 240;
+      return '<g transform="translate(' + r(x - 10 * k) + ' ' + r(y - 40 * k) + ') scale(' + r(k * 100) / 100 + ')"><path d="M10 40H100C112 40 118 54 130 54S148 40 160 40H250" fill="none" stroke="' + C.blue + '" stroke-width="3" stroke-linecap="round"/><circle cx="130" cy="40" r="5" fill="' + C.orange + '"/></g>';
+    }
+    function shadow(id) {
+      return '<filter id="' + id + '" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feFlood flood-color="#0B1640"/><feComposite operator="in" in2="SourceAlpha"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    }
+    function post() {
+      var s = '<svg viewBox="0 0 1080 1350" role="img" aria-label="منشور إنستغرام">';
+      s += '<rect width="1080" height="1350" fill="' + C.cream + '"/>';
+      s += tooth(60, 40, 1.5, 0.12) + tooth(40, 1150, 1.7, 0.12);
+      s += '<rect x="660" y="118" width="340" height="68" rx="34" fill="' + C.blue + '"/>' + tx(830, 164, 'الزيارة الأولى', { s: 34, w: 700, c: '#fff', a: 'm' });
+      s += tx(1000, 312, 'خطوة خطوة…', { s: 92, w: 700 });
+      s += tx(1000, 420, 'من الباب إلى الابتسامة', { s: 68, w: 700, c: C.blue });
+      var dots = [[C.blue, '#fff'], [C.orange, C.navy], [C.green, '#fff'], [C.navy, '#fff']];
+      s += '<path d="M930 560V1010" stroke="#DCE6F3" stroke-width="10" stroke-linecap="round"/>';
+      STEPS.forEach(function (st, i) {
+        var y = 560 + i * 150;
+        s += '<circle cx="930" cy="' + y + '" r="46" fill="' + dots[i][0] + '"/>' + tx(930, y + 17, String(i + 1), { s: 48, w: 700, c: dots[i][1], a: 'm', ltr: true });
+        s += tx(850, y - 6, st[0], { s: 50, w: 700 }) + tx(850, y + 44, st[1], { s: 34, w: 500, c: C.soft });
+      });
+      s += divider(330, 1112, 420);
+      s += lockup('lkH', 'color', 360, 1182, 360);
+      return s + '</svg>';
+    }
+    /* a child's drawing in the identity-1 colours (same subjects as identity 2's wall) */
+    function drawing(i) {
+      var sw = function (d, c, w) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 12) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      var ring = function (n, rad, f) { var o = ''; for (var k = 0; k < n; k++) { var t = k * 2 * Math.PI / n; o += f(Math.cos(t) * rad, Math.sin(t) * rad, t); } return o; };
+      switch (i % 6) {
+        case 0: return '<circle cx="0" cy="6" r="62" fill="' + C.orange + '"/><circle cx="-22" cy="-8" r="8" fill="' + C.navy + '"/><circle cx="22" cy="-8" r="8" fill="' + C.navy + '"/>' + sw('M-26 22A26 26 0 0 0 26 22', C.navy, 10);
+        case 1: return sw('M-78 50A78 78 0 0 1 78 50', C.blue, 16) + sw('M-54 50A54 54 0 0 1 54 50', C.orange, 16) + sw('M-30 50A30 30 0 0 1 30 50', C.green, 16);
+        case 2: return sw('M0 10V70', C.green, 12) + ring(5, 26, function (x, y) { return '<circle cx="' + r(x) + '" cy="' + r(y - 22) + '" r="15" fill="' + C.blue + '"/>'; }) + '<circle cx="0" cy="-22" r="13" fill="' + C.orange + '"/>';
+        case 3: return '<circle cx="0" cy="0" r="34" fill="' + C.orange + '"/>' + ring(8, 1, function (x, y) { return sw('M' + r(x * 50) + ' ' + r(y * 50) + 'L' + r(x * 66) + ' ' + r(y * 66), C.orange, 10); });
+        case 4: return [-40, 40].map(function (x, k) { var c = k ? C.green : C.blue; return '<circle cx="' + x + '" cy="-34" r="18" fill="' + c + '"/>' + sw('M' + x + ' -8V44', c, 14) + sw('M' + (x - 26) + ' 0A26 22 0 0 0 ' + (x + 26) + ' 0', c, 10); }).join('') + '<circle cx="0" cy="62" r="7" fill="' + C.orange + '"/>';
+        default: return sw('M-60 60V-6L0 -58L60 -6V60Z', C.navy, 10) + sw('M-14 60V30A14 14 0 0 1 14 30V60', C.blue, 10) + '<circle cx="34" cy="10" r="9" fill="' + C.orange + '"/>';
+      }
+    }
+    function story() {
+      /* the notch frame: the tooth's top notch cut into a rounded panel */
+      var FR = 'M190 470H468C490 470 506 496 540 496S590 470 612 470H890Q930 470 930 510V1330Q930 1370 890 1370H190Q150 1370 150 1330V510Q150 470 190 470Z';
+      var s = '<svg viewBox="0 0 1080 1920" role="img" aria-label="قصة إنستغرام"><defs><clipPath id="cmpI1Fr"><path d="' + FR + '"/></clipPath>' + shadow('cmpI1Sh') + '</defs>';
+      s += '<rect width="1080" height="1920" fill="' + C.navy + '"/>';
+      s += lockup('lkH', 'rev', 330, 170, 420);
+      s += '<path d="' + FR + '" fill="' + C.cream + '"/><g clip-path="url(#cmpI1Fr)">';
+      var papers = [[300, 660, -6, '#fff'], [620, 630, 5, '#FFF4E0'], [440, 910, 3, '#E7F5EB'], [770, 910, -4, '#fff'], [300, 1140, 4, C.sky], [640, 1170, -3, '#fff']];
+      papers.forEach(function (p, i) {
+        s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><rect x="-120" y="-100" width="240" height="200" rx="10" fill="' + p[3] + '" filter="url(#cmpI1Sh)"/>' +
+          '<circle cx="0" cy="-92" r="9" fill="' + [C.blue, C.green, C.orange][i % 3] + '"/>' + drawing(i) + '</g>';
+      });
+      s += '</g>';
+      s += tx(540, 1500, 'رسومات أطفالنا', { s: 88, w: 700, c: '#fff', a: 'm' });
+      s += tx(540, 1572, 'تزيّن جدران العيادة', { s: 54, w: 500, c: C.orange, a: 'm' });
+      s += '<rect x="170" y="1650" width="740" height="170" rx="28" fill="#fff"/>';
+      s += tx(540, 1712, 'ماذا سيرسم طفلك لنا؟', { s: 42, w: 700, a: 'm' });
+      s += '<rect x="220" y="1740" width="640" height="52" rx="26" fill="' + C.sky + '"/>' + tx(830, 1776, 'اكتب هنا…', { s: 28, c: C.soft });
+      s += '<circle cx="900" cy="1660" r="21" fill="' + C.orange + '"/>';
+      return s + '</svg>';
+    }
+    return { post: post, story: story };
+  }
+
   /* ---------- mock-ups ---------- */
   function cleanI1(s) { /* the story file carries safe-zone guides for the designer; the visitor sees the clean artwork */
     return s.replace(/<rect[^>]*fill="#C53030"[^>]*\/>/g, '').replace(/<text[^>]*>\s*\d+\s*px\s*<\/text>/g, '')
       /* keep the card's tooth watermark inside the card */
       .replace(/(<path d="M33 122[^>]*transform="translate\(150 -2\) scale\(2\.4\)"[^>]*\/>)/, '<g clip-path="url(#cmpCardClip)">$1</g>');
   }
-  $$('[data-m1]').forEach(function (e) { e.innerHTML = fitSvg(cleanI1(I1PARTS.mocks[e.dataset.m1] || '')); });
+  var I1MOCK = i1Mocks();
+  $$('[data-m1]').forEach(function (e) {
+    var k = e.dataset.m1;
+    e.innerHTML = fitSvg(I1MOCK[k] ? I1MOCK[k]() : cleanI1(I1PARTS.mocks[k] || ''));
+  });
   $$('[data-m2]').forEach(function (e) {
     var k = e.dataset.m2;
-    e.innerHTML = fitSvg(W2MOCK(k, (k === 'post' || k === 'story') ? { flat: true } : {}));
+    var h = W2MOCK(k, (k === 'post' || k === 'story') ? { flat: true } : {});
+    /* the closing step is described as a gesture, not a result */
+    if (k === 'post') h = h.replace('يخرج طفلك مبتسماً', STEPS[3][1]);
+    e.innerHTML = fitSvg(h);
   });
 
   /* ---------- row 2: detail drawings ---------- */
@@ -47,7 +157,9 @@
     /* identity 1: where the new touch lives — the indigo jeem dot and the two bridges */
     var o = '#F2A33C';
     var ring = function (x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + o + '" stroke-width="1.1" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>'; };
-    $('#s1d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="-4 -1 160 88" role="img" aria-label="نقطة الجيم النيلية وجسرا الألف واللام" style="' + vars('color') + '"><use href="#lkH" width="239.64" height="82.4"/>' +
+    $('#s1d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="-4 -1 160 88" role="img" aria-label="نقطة الجيم النيلية وجسرا الألف واللام" style="' + vars('color') + '">' +
+      '<defs><clipPath id="s1dClip"><rect x="-4" y="-1" width="154" height="88"/></clipPath></defs>' +
+      '<g clip-path="url(#s1dClip)"><use href="#lkH" width="239.64" height="82.4"/></g>' +
       ring(112.2, 47.4, 7.2, 7.2) + ring(47.8, 49.3, 7.4, 17.5) + ring(131.6, 52.4, 7.4, 13.5) + '</svg>');
     /* identity 2: one round pen — the drawn outline with its centre-line skeleton */
     var L = AJ2.L.ar, v = L.vb, sk = '';
@@ -57,7 +169,10 @@
     });
     var d = AJ2.DOT('ar');
     sk += '<circle cx="' + d.cx + '" cy="' + d.cy + '" r="' + (d.r * 1.9) + '" fill="none" stroke="#F4574F" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>';
-    $('#s2d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="' + v.join(' ') + '" role="img" aria-label="أجيال: الحروف وخط القلم الذي رسمها">' + AJ2.paint(L.b, 'color') + sk + '</svg>');
+    /* pad the view so the dashed ring round the jeem dot is never cut */
+    var pad = Math.max(0, Math.ceil(d.cy + d.r * 1.9 + 10 - (v[1] + v[3])));
+    var vp = [v[0] - pad, v[1] - pad, v[2] + 2 * pad, v[3] + 2 * pad];
+    $('#s2d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="' + vp.join(' ') + '" role="img" aria-label="أجيال: الحروف وخط القلم الذي رسمها">' + AJ2.paint(L.b, 'color') + sk + '</svg>');
   })();
 
   /* ---------- row 3: palettes ---------- */
@@ -81,7 +196,7 @@
     var p = PAL[k];
     $('[data-pal="' + k + '"]').innerHTML = p.map(function (c) { return '<i style="flex:' + c[3] + ' 1 0;background:' + c[0] + '" title="' + c[1] + ' ' + c[3] + '%"></i>'; }).join('');
     $('[data-sw="' + k + '"]').innerHTML = p.map(function (c) {
-      return '<div><i style="background:' + c[0] + '"></i><span><b>' + c[1] + '</b><em>' + c[0] + '</em><small>' + c[2] + '</small><small>' + c[3] + '٪</small></span></div>';
+      return '<div><i style="background:' + c[0] + '"></i><span><b>' + c[1] + '</b><em>' + c[0] + '</em><small>' + c[2] + '</small><small class="pc">' + c[3] + '٪</small></span></div>';
     }).join('');
   });
 
@@ -235,7 +350,8 @@
         });
       }
       lay(arS, 0.63, 0.82, 0.12);
-      dts.forEach(function (x, i) { x.a = 0.8 + i * 0.03; x.b = x.a + 0.07; x.dot = true; sched.push(x); });
+      /* both ي dots appear together, so the word never reads with a single dot */
+      dts.forEach(function (x) { x.a = 0.8; x.b = 0.87; x.dot = true; sched.push(x); });
       lay(laS, 0.85, 0.985, 0.35);
     })();
 
@@ -343,9 +459,12 @@
     }
     function showRM(w) {
       rmShow = w;
-      sa.style.opacity = w === 1 ? 1 : 0; $('.rm1', svg).style.opacity = w === 1 ? 1 : 0;
-      sb.style.opacity = w === 2 ? 1 : 0; $('.rm2', svg).style.opacity = w === 2 ? 1 : 0;
-      $('.rm1', svg).style.transition = $('.rm2', svg).style.transition = 'opacity .7s ease';
+      /* one logo leaves before the other arrives: the two never overlap */
+      var on1 = w === 1, outT = 'opacity .3s ease', inT = 'opacity .35s ease .3s';
+      sa.style.transition = $('.rm1', svg).style.transition = on1 ? inT : outT;
+      sb.style.transition = $('.rm2', svg).style.transition = on1 ? outT : inT;
+      sa.style.opacity = on1 ? 1 : 0; $('.rm1', svg).style.opacity = on1 ? 1 : 0;
+      sb.style.opacity = on1 ? 0 : 1; $('.rm2', svg).style.opacity = on1 ? 0 : 1;
       cap.textContent = w === 1 ? CAPS[0][1] : CAPS[CAPS.length - 1][1];
       $('span', swapB).textContent = w === 1 ? 'اعرض الهوية الثانية' : 'اعرض الهوية الأولى';
       stepsEl.forEach(function (li) { li.classList.remove('on'); });

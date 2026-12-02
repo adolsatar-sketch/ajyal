@@ -74,6 +74,7 @@ section.alt .card{background:var(--cream);border-color:transparent}
 .chip.l{font:700 22px var(--ar);min-width:52px;padding:0 14px}
 .chip.l.en{font:600 19px var(--en)}
 .chip .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.chip .sw.tr{width:18px;height:18px;padding:4px;box-sizing:border-box;vertical-align:-4px;box-shadow:0 0 0 1px rgba(68,24,61,.22)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .mt{margin-top:28px}.mt2{margin-top:48px}
@@ -181,7 +182,7 @@ section.alt .card{background:var(--cream);border-color:transparent}
 .contrast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cp{border-radius:20px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:92px}
 .cp .s{font:700 20px var(--ar)}
-.cp .s small{display:block;font:500 12.5px var(--body);opacity:.85}
+.cp .s small{display:block;font:500 12.5px var(--body)}
 .cp .r{text-align:center;background:rgba(255,255,255,.9);color:var(--plum);border-radius:14px;padding:6px 10px;min-width:92px;flex:none}
 .cp .r b{display:block;font:600 19px var(--en);line-height:1.2}
 .cp .r span{font-size:11.5px;line-height:1.4;display:block}
@@ -215,6 +216,7 @@ section.alt .card{background:var(--cream);border-color:transparent}
 .dd figure{margin:0;border-radius:22px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
 .dd .g{aspect-ratio:1/0.82;display:flex;align-items:center;justify-content:center;padding:11%;position:relative;overflow:hidden}
 .dd .g .lg{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.dd .g .bz{position:absolute;inset:0;width:100%;height:100%}
 .dd .g .lg>svg{width:auto;height:100%;max-width:100%}
 .dd .g .lg>div{height:100%;display:flex;align-items:center;justify-content:center;padding:9%!important;aspect-ratio:1.06}
 .dd .g .lg>div>svg{height:100%;width:auto;max-width:100%}
@@ -254,14 +256,14 @@ section.alt .card{background:var(--cream);border-color:transparent}
 .signwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
 .ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1400/1050;background:#ddd;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .after{clip-path:inset(0 50% 0 0)}
 .ba .h{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--cream);box-shadow:0 0 0 1px rgba(68,24,61,.15)}
 .ba .h b{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--plum);border:3px solid var(--cream);display:grid;place-items:center;color:var(--cream)}
 .ba .h b svg{width:22px;height:22px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;direction:ltr}
 .ba .lab{position:absolute;top:14px;font:600 13px var(--body);padding:4px 14px;border-radius:99px;pointer-events:none}
-.ba .lab.l{left:14px;background:rgba(68,24,61,.85);color:var(--cream)}
-.ba .lab.r{right:14px;background:var(--coral);color:#fff}
+.ba .lab.r{right:14px;background:rgba(68,24,61,.85);color:var(--cream)}
+.ba .lab.l{left:14px;background:var(--plum);color:var(--cream);box-shadow:inset 0 -3px 0 var(--coral)}
 .dec{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .dec li{display:flex;gap:12px;font-size:15px;line-height:1.7}
 .dec li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:9px}
@@ -386,3 +388,7 @@ footer{background:var(--plum);color:rgba(252,246,239,.6);text-align:center;font-
  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
 }
 @media print{.top,.wb,.lb,.toast{display:none!important}section{break-inside:avoid}}
+
+/* world bar on this page: full 44px touch target, a cream ring so it stays visible on the plum finale */
+body[data-world="2"] .wb .wb-main{min-height:44px;box-shadow:0 0 0 2px var(--cream),0 10px 30px rgba(0,0,0,.22)}
+@media(max-width:520px){#hero{padding-bottom:96px}}

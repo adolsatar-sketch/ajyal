@@ -448,6 +448,7 @@
             say('هههه! لقيتهن كلهن، شاطر!');
             if (ctl) { ctl.setExpr('laugh'); ctl.play('cheer'); setTimeout(function () { if (ctl) { ctl.stop(); ctl.setPose('celebrate', 300); } }, 3300); }
             burst(board);
+            if (window.W3World && W3World.celebrate) W3World.celebrate(); // the companion cheers too
           } else say('لقيت ' + arNum(found) + ' من ' + arNum(5));
         });
         dotsBox.appendChild(b);
@@ -473,7 +474,10 @@
       }).join('');
       btn.textContent = n >= poses.length ? 'الدفتر كمل! نبدي من جديد' : 'اختم زيارة';
     }
-    btn.addEventListener('click', function () { n = n >= poses.length ? 0 : n + 1; render(true); });
+    btn.addEventListener('click', function () {
+      n = n >= poses.length ? 0 : n + 1; render(true);
+      if (n === poses.length && window.W3World && W3World.celebrate) W3World.celebrate();
+    });
     render(false);
   })();
 
