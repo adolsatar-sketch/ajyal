@@ -627,7 +627,7 @@
     if (sideView) legsN.reverse();   // the near leg is drawn last
     // ---- the drop (body space)
     var clipId = id + '-b';
-    var bellyCx = backView ? 0 : proj(0, MODEL.belly.top, yaw).x * MODEL.belly.shift;
+    var bellyCx = (backView || sideView) ? 0 : proj(0, MODEL.belly.top, yaw).x * MODEL.belly.shift;   // the band wraps all the way round: same crescent front, side and back
     var bt = MODEL.belly.top, th = MODEL.belly.tipH, tx = halfW(th, 1);
     var kc = (tx * tx + th * th - bt * bt) / (2 * (th - bt)), rr = kc - bt;  // circle through the belly top and the side tips
     var bellyD = 'M-45 -' + f(MODEL.body.bottom - 6) + 'H45V-' + f(kc + rr + 4) + 'H-45Z' +

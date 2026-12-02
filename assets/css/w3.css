@@ -245,7 +245,7 @@ p{margin:0}
 .bond-card h3{font-size:21px}
 .bond-card p{font-size:15px;line-height:1.6;color:var(--ink-2)}
 @media(max-width:420px){.bond-card h3{font-size:19px}.bond-card p{font-size:14.5px}}
-.passport-wrap{display:grid;gap:30px;margin-top:92px;align-items:center}
+.passport-wrap{display:grid;gap:54px 30px;margin-top:92px;align-items:center}
 @media(min-width:900px){.passport-wrap{grid-template-columns:1.2fr 1fr}}
 .passport{display:grid;grid-template-columns:1fr;overflow:visible;padding:0}
 @media(min-width:560px){.passport{grid-template-columns:.8fr 1.2fr}}
