@@ -630,7 +630,6 @@
     }
     // anticipation crouch, take-off stretch, arc, landing
     actor.pose('land', 120);
-    var c0 = now();
     motion = anim(150, function (p) { var s = 0.14 * Math.sin(Math.PI * p * 0.5); actor.sx = 1 + s; actor.sy = 1 - s; }, function () {
       actor.sx = actor.sy = 1;
       actor.pose(res.geo === 'hang' ? 'hang' : 'jump', 160);
