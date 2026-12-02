@@ -3,67 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أجيال | AJYAL — حكاية واحدة، هويتان</title>
+<title>أجيال | AJYAL — اختر عالمك</title>
 <meta name="theme-color" content="#F3F1EE">
 <link rel="stylesheet" href="assets/css/fonts1.css">
 <link rel="stylesheet" href="assets/css/fonts2.css">
-<script src="assets/js/brand1.js"></script>
-<script src="assets/js/brand2.js"></script>
 <style>
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(assets/fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(assets/fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(assets/fonts/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(assets/fonts/tajawal-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
 :root{--bg:#F3F1EE;--ink:#2B2A2E;--mute:#6E6A70;--line:#E2DED9;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.8 Plex,system-ui,sans-serif;min-height:100svh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 48px}
-header{text-align:center;max-width:720px;margin:0 auto 34px}
-header .eyebrow{font:500 13px Plex;letter-spacing:.14em;color:var(--mute)}
-header h1{font:300 clamp(30px,5vw,54px)/1.3 Alexandria,Plex,sans-serif;margin:10px 0 10px;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(32px,6vw,68px) 16px 40px}
+header{text-align:center;max-width:720px;margin:0 auto 30px}
+header .eyebrow{font:500 13px Plex;letter-spacing:.12em;color:var(--mute)}
+header h1{font:300 clamp(30px,5vw,54px)/1.3 Alexandria,Plex,sans-serif;margin:10px 0;letter-spacing:-.01em;text-wrap:balance}
 header h1 b{font-weight:500}
-header p{color:var(--mute);margin:0 auto;max-width:600px}
-.split{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px)}
+header p{color:var(--mute);margin:0 auto;max-width:620px}
+.split{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px)}
 .split .axis{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line);transform-origin:top;transform:translateX(-.5px) scaleY(0)}
-.door{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.door{position:relative;min-width:0;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:15px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
 .door:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(30,25,35,.12);border-color:#D6D0CA}
-.door .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.door .no{font:500 13px Plex;color:var(--mute);letter-spacing:.06em}
-.door h2{font:500 clamp(19px,2.2vw,24px)/1.4 Alexandria,Plex;margin:0}
-.door .tl{font-size:14.5px;color:var(--mute);margin:-8px 0 0}
-.door .logo{height:clamp(150px,18vw,190px);border-radius:18px;background:#FAFAF8;border:1px solid #EEEAE5;display:flex;align-items:center;justify-content:center}
-.door .logo svg{width:min(78%,300px);height:auto}
-.door .meta{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.door .pal{display:flex;align-items:flex-end;gap:5px}
+.door .no{font:500 13px Plex;color:var(--mute);letter-spacing:.04em}
+.door h2{font:500 clamp(20px,2.3vw,25px)/1.4 Alexandria,Plex;margin:0}
+.door .tl{font-size:15px;color:#4A464D;margin:-6px 0 0}
+.door .logo{height:clamp(150px,18vw,200px);border-radius:18px;border:1px solid #EEEAE5;display:flex;align-items:center;justify-content:center;padding:18px}
+.door .logo svg{max-width:min(82%,300px);max-height:100%;height:auto;width:auto}
+.door .meta{display:flex;gap:14px;align-items:center}
+.door .pal{display:flex;align-items:flex-end;gap:5px;flex:none}
 .door .pal i{display:block;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .door .pal i.main{width:44px;height:44px}
-.door[data-w="2"] .pal i{border-radius:9px 9px 3px 3px}.door[data-w="2"] .pal i.main{border-radius:22px 22px 6px 6px}
 .door .meta small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
 .door .meta b{font:500 14.5px Alexandria;display:block}
 .door .shot{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#ddd;position:relative}
 .door .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;transform:scale(1.14);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .door:hover .shot img{transform:scale(1.19)}
 .door .shot span{position:absolute;top:8px;inset-inline-start:10px;font:500 11.5px Plex;color:#fff;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:999px}
-.door .enter{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:#fff;background:var(--c);border-radius:16px;padding:15px 20px;font:500 16px Plex;transition:filter .25s}
-.door .enter:hover{filter:brightness(1.12)}
-.door .enter:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
-.door .enter svg{transition:transform .3s}.door .enter:hover svg{transform:translateX(-5px)}
-.door a.cover{position:absolute;inset:0;border-radius:28px;z-index:0}
-.door>*:not(.cover){position:relative;z-index:1}
-.door .logo,.door .shot,.door .meta,.door .top,.door h2,.door .tl{pointer-events:none}
-.after{text-align:center;margin-top:30px;color:var(--mute);font-size:14.5px}
+.enter{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:#fff;background:var(--c);border-radius:16px;padding:15px 20px;min-height:52px;font:500 16px Plex;transition:filter .25s}
+.enter:hover{filter:brightness(1.12)}
+.enter:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.enter svg{transition:transform .3s;flex:none}.enter:hover svg{transform:translateX(-5px)}
+.cover{position:absolute;inset:0;border-radius:inherit;z-index:0}
+.door>*:not(.cover),.world>*:not(.cover){position:relative;z-index:1}
+.door .logo,.door .shot,.door .meta,.door h2,.door .tl,.door .no{pointer-events:none}
+/* character world entry: a separate world, its own paper & ink */
+.world{position:relative;margin-top:clamp(22px,3.4vw,40px);background:#FEF3E2;border:3px solid #3F1236;border-radius:30px;box-shadow:6px 7px 0 #3F1236;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,34px);align-items:center;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.world:hover{transform:translate(-2px,-3px);box-shadow:9px 11px 0 #3F1236}
+.world .stage{width:clamp(130px,17vw,190px);aspect-ratio:1;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.world .stage svg{width:100%;height:auto;display:block}
+.world .dots{position:absolute;inset:0;pointer-events:none}
+.world .dots i{position:absolute;border-radius:50%;opacity:.9}
+.world .tag{display:inline-block;font:700 12.5px Tajawal,Plex;color:#3F1236;background:#FDB022;border:2px solid #3F1236;border-radius:999px;padding:2px 12px}
+.world h2{font:400 clamp(26px,3.6vw,40px)/1.25 Lalezar,Alexandria,sans-serif;color:#3F1236;margin:10px 0 6px}
+.world p{font:500 16.5px/1.75 Tajawal,Plex,sans-serif;color:#3F1236;margin:0 0 16px;max-width:560px}
+.world .enter{--c:#F4574F;--c2:#FDB022;display:inline-flex;max-width:360px;border:3px solid #3F1236;box-shadow:3px 4px 0 #3F1236;font:700 17px Tajawal,Plex;color:#fff}
+.after{text-align:center;margin-top:28px;color:var(--mute);font-size:14.5px}
 .after a{color:var(--ink);font-weight:500;text-underline-offset:4px}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 20px 30px}
-@media(max-width:760px){.split{grid-template-columns:1fr}.split .axis{display:none}}
-/* opening: one line becomes two paths */
+footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 28px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split .axis{display:none}.world{grid-template-columns:1fr;text-align:center;justify-items:center}.world p{margin-inline:auto}.world .enter{width:100%;max-width:none}}
+/* opening: one line becomes two paths, then the character world rises */
 .js header{opacity:0;transform:translateY(10px)}
-.js .door{clip-path:inset(0 0 0 100%)}
-.js .door[data-w="2"]{clip-path:inset(0 100% 0 0)}
+.js .door{clip-path:inset(0 0 0 100% round 28px)}
+.js .door[data-w="2"]{clip-path:inset(0 100% 0 0 round 28px)}
+.js .world{opacity:0;transform:translateY(26px)}
 .js .after{opacity:0}
 .go header{opacity:1;transform:none;transition:opacity .9s .1s,transform .9s .1s}
 .go .split .axis{transform:translateX(-.5px) scaleY(1);transition:transform .7s cubic-bezier(.6,0,.2,1)}
 .go .door{clip-path:inset(0 0 0 0 round 28px)!important;transition:clip-path 1.1s .62s cubic-bezier(.7,0,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
-.go .after{opacity:1;transition:opacity .8s 1.5s}
+.go .world{opacity:1;transform:none;transition:opacity .8s 1.45s,transform .9s 1.45s cubic-bezier(.2,.9,.25,1.15),box-shadow .4s}
+.go .after{opacity:1;transition:opacity .8s 1.9s}
 .go .split .axis.out{opacity:0;transition:opacity .6s 1.4s}
-@media(max-width:760px){.js .door,.js .door[data-w="2"]{clip-path:inset(0 0 100% 0)}.go .door[data-w="2"]{transition-delay:.85s}}
-@media(prefers-reduced-motion:reduce){.js header,.js .after{opacity:1;transform:none}.js .door{clip-path:none!important}}
+@media(max-width:760px){.js .door,.js .door[data-w="2"]{clip-path:inset(0 0 100% 0 round 28px)}.go .door[data-w="2"]{transition-delay:.85s}}
+@media(prefers-reduced-motion:reduce){.js header,.js .after,.js .world{opacity:1;transform:none}.js .door{clip-path:none!important}.door,.world,.door .shot img{transition:none}}
 </style>
 </head>
 <body>
@@ -72,40 +85,62 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 20px 30px
   <header>
     <div class="eyebrow">أجيال | AJYAL — طب أسنان الأطفال</div>
     <h1>حكاية واحدة، <b>وهويتان</b></h1>
-    <p>أمامك اتجاهان بصريان كاملان للقصة نفسها. ادخل كل عالم واستكشفه حتى النهاية، ثم ضعهما جنبًا إلى جنب.</p>
+    <p>اتجاهان بصريان كاملان للقصة نفسها، وعالم خاص بشخصية أجيال. ادخل كل عالم واستكشفه حتى النهاية، ثم ضع الهويتين جنبًا إلى جنب.</p>
   </header>
   <div class="split">
     <div class="axis" aria-hidden="true"></div>
     <article class="door" data-w="1" style="--c:#13235B;--c2:#F2A33C">
       <a class="cover" href="identity-1.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="top"><span class="no">الهوية الأولى</span></div>
-      <h2>أجيال التي كبرت معنا</h2>
-      <p class="tl">تطوير الشعار الحالي: الضرس الحاضن والطفل في الوسط.</p>
-      <div class="logo" data-l1="lkH"></div>
+      <span class="no">الهوية الأولى</span>
+      <h2>أجيال التي كبرت ويانا</h2>
+      <p class="tl">الهوية الحالية بعد لمسات الكلاينت: نقطة الجيم بالنيلي، والألف واللام موصولتان بحرفي L وJ.</p>
+      <div class="logo" style="background:#FBF6EA" data-l1="lkH"></div>
       <div class="meta"><div class="pal"><i class="main" style="background:#1C5FAD"></i><i style="background:#13235B"></i><i style="background:#2F8A47"></i><i style="background:#F2A33C"></i><i style="background:#FBF6EA"></i></div><div><b>أزرق أجيال</b><small><bdi dir="ltr">#1C5FAD</bdi> — اللون الأساسي</small></div></div>
-      <div class="shot"><img src="assets/img/sign-identity-1.jpg" alt="لافتة العيادة بالهوية الأولى" loading="eager"><span>على لافتة العيادة</span></div>
+      <div class="shot"><img src="assets/img/sign-identity-1.jpg" alt="لافتة العيادة بالهوية الأولى بعد التعديل"><span>على لافتة العيادة</span></div>
       <a class="enter" href="identity-1.html"><span>ادخل عالم الهوية الأولى</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </article>
-    <article class="door" data-w="2" style="--c:#3B293D;--c2:#D47F6D">
+    <article class="door" data-w="2" style="--c:#44183D;--c2:#FDB022">
       <a class="cover" href="identity-2.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="top"><span class="no">الهوية الثانية</span></div>
-      <h2>عتبة أجيال — أول خطوة للأمان</h2>
-      <p class="tl">اتجاه جديد: عتبة مفتوحة ومسار يعبرها ويرتفع بهدوء.</p>
-      <div class="logo" data-l2="H"></div>
-      <div class="meta"><div class="pal"><i class="main" style="background:#3B293D"></i><i style="background:#D47F6D"></i><i style="background:#D8CEDF"></i><i style="background:#F7F3EE"></i><i style="background:#29262B"></i></div><div><b>برقوقي حبري</b><small><bdi dir="ltr">#3B293D</bdi> — اللون الأساسي</small></div></div>
-      <div class="shot"><img src="assets/img/sign-identity-2.jpg" alt="لافتة العيادة بهوية عتبة أجيال" loading="eager"><span>على لافتة العيادة</span></div>
-      <a class="enter" href="identity-2.html"><span>ادخل عالم عتبة أجيال</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <span class="no">الهوية الثانية</span>
+      <h2>أجيال بحروفها</h2>
+      <p class="tl">الاسم نفسه هو البطل: حروف عربية مستديرة مرسومة خصيصًا، وألوان حيوية متناسقة.</p>
+      <div class="logo" style="background:#FCF6EF" data-l2="mark"></div>
+      <div class="meta"><div class="pal"><i class="main" style="background:#44183D"></i><i style="background:#F4574F"></i><i style="background:#FDB022"></i><i style="background:#2FB0A2"></i><i style="background:#FCF6EF"></i></div><div><b>برقوقي الحروف</b><small><bdi dir="ltr">#44183D</bdi> — مع المرجاني والأصفر والفيروزي</small></div></div>
+      <div class="shot"><img src="assets/img/sign-identity-2.jpg" alt="لافتة العيادة بهوية أجيال بحروفها"><span>على لافتة العيادة</span></div>
+      <a class="enter" href="identity-2.html"><span>ادخل عالم أجيال بحروفها</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </article>
   </div>
-  <p class="after">بعد أن تستكشف العالمين: <a href="compare.html">المقارنة جنبًا إلى جنب</a></p>
+
+  <article class="world" id="world">
+    <a class="cover" href="character.html" tabindex="-1" aria-hidden="true"></a>
+    <div class="stage" aria-hidden="true"><div class="dots"><i style="width:14px;height:14px;background:#FDB022;top:8%;right:10%"></i><i style="width:10px;height:10px;background:#2FB0A2;top:24%;left:6%"></i><i style="width:8px;height:8px;background:#F4574F;top:4%;left:34%"></i></div><div id="nqGate" style="width:100%"></div></div>
+    <div>
+      <span class="tag">عالم خاص بالشخصية</span>
+      <h2>اكتشف عالم شخصية أجيال</h2>
+      <p>«نقطة أجيال»: النقطة الملوّنة اللي طلعت من اسم أجيال وصارت صديقة الأطفال. تعرّف على قصتها، وحركاتها، وشلون ترافق الطفل من الباب لحد ما يطلع فرحان.</p>
+      <a class="enter" href="character.html"><span>ادخل عالم الشخصية</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    </div>
+  </article>
+
+  <p class="after">بعد ما تستكشف العالمين: <a href="compare.html">مقارنة الهويتين جنبًا إلى جنب</a></p>
 </div>
 <footer>عرض خاص للمراجعة — أجيال لطب أسنان الأطفال</footer>
+<script src="assets/js/brand1.js"></script>
+<script src="assets/js/aj2.js"></script>
+<script src="assets/js/nuqta.js"></script>
 <script>
-B1.mount();
-document.querySelectorAll('[data-l1]').forEach(e=>e.innerHTML=B1.svg(e.dataset.l1,{w:300}));
-document.querySelectorAll('[data-l2]').forEach(e=>e.innerHTML=B2.svg(e.dataset.l2,{w:300}));
-const go=()=>{document.documentElement.classList.add('go');document.querySelector('.axis').classList.add('out')};
-Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));
+(function(){
+ try{B1.mount();document.querySelectorAll('[data-l1]').forEach(e=>e.innerHTML=B1.svg(e.dataset.l1,{w:300}))}catch(e){}
+ try{document.querySelectorAll('[data-l2]').forEach(e=>e.innerHTML=AJ2.svg(e.dataset.l2,{t:'color',w:240}))}catch(e){}
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let nq=null;
+ try{nq=Nuqta.create(document.getElementById('nqGate'),{size:190,pose:rm?'wave':'peek',expr:'smile'})}catch(e){document.getElementById('nqGate').innerHTML=window.Nuqta?Nuqta.svg('wave',{size:190}):''}
+ const go=()=>{document.documentElement.classList.add('go');document.querySelector('.axis').classList.add('out');
+  if(nq&&!rm){setTimeout(()=>{nq.setPose('jump',260);setTimeout(()=>{nq.setPose('wave',300);nq.setExpr&&nq.setExpr('open')},300)},1900)}};
+ Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));
+ const w=document.getElementById('world');
+ if(nq&&!rm){w.addEventListener('mouseenter',()=>{nq.setPose('cheer',260);nq.setExpr&&nq.setExpr('laugh')});w.addEventListener('mouseleave',()=>{nq.setPose('wave',300);nq.setExpr&&nq.setExpr('smile')})}
+})();
 </script>
 </body>
 </html>
