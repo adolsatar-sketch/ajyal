@@ -21,7 +21,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="snd-on" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="snd-off" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="snd-label">الصوت</span>
       </button>
-      <a class="pill" href="index.html">← شاشة الاختيار</a>
+      <a class="pill" href="index.html">→ شاشة الاختيار</a>
       <a class="pill pill-alt" href="compare.html">مقارنة الهويتين</a>
     </nav>
   </div>
@@ -231,12 +231,12 @@
       <p class="lead">للأطفال: اقلب البطاقة وشوف الجواب.</p>
     </div>
     <ul class="flip-grid">
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>من وين إجت نقطة؟</b><i>اقلب</i></span><span class="flip-b">من كلمة «أجيال»! هي النقطة اللي تحت حرف الجيم.</span></span></button></li>
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شنو لون وشاحها؟</b><i>اقلب</i></span><span class="flip-b">فيروزي، مثل لون حروف <span dir="ltr">YAL</span> بالشعار.</span></span></button></li>
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شنو تحب أكثر شي؟</b><i>اقلب</i></span><span class="flip-b">الضحكة الحلوة والملصقات الملوّنة.</span></span></button></li>
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>إمتى تفرّش سنونها؟</b><i>اقلب</i></span><span class="flip-b">الصبح وقبل النوم. تفرّش وياها؟</span></span></button></li>
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>تعرف تتسلّق؟</b><i>اقلب</i></span><span class="flip-b">إي! تتسلّق حروف «أجيال» وتكعد فوك الألف.</span></span></button></li>
-      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شتكول من تخلص الزيارة؟</b><i>اقلب</i></span><span class="flip-b">«خلصت جلستك؟ تستاهل احتفال!»</span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>من وين إجت نقطة؟</b><i>اقلب</i></span><span class="flip-b"><span>من كلمة «أجيال»! هي النقطة اللي تحت حرف الجيم.</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شنو لون وشاحها؟</b><i>اقلب</i></span><span class="flip-b"><span>فيروزي، مثل لون حروف <bdi dir="ltr">YAL</bdi> بالشعار.</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شنو تحب أكثر شي؟</b><i>اقلب</i></span><span class="flip-b"><span>الضحكة الحلوة والملصقات الملوّنة.</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>إمتى تفرّش سنونها؟</b><i>اقلب</i></span><span class="flip-b"><span>الصبح وقبل النوم. تفرّش وياها؟</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>تعرف تتسلّق؟</b><i>اقلب</i></span><span class="flip-b"><span>إي! تتسلّق حروف «أجيال» وتكعد فوك الألف.</span></span></span></button></li>
+      <li><button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>شتكول من تخلص الزيارة؟</b><i>اقلب</i></span><span class="flip-b"><span>«خلصت جلستك؟ تستاهل احتفال!»</span></span></span></button></li>
     </ul>
 
     <div class="card game" data-perch="top-end" data-pose="cheer" data-say="kids">
@@ -358,7 +358,7 @@
         </label>
         <label class="consent">
           <input type="checkbox" id="f-consent">
-          <span>آني وليّ أمر الطفل وموافق على حفظ هاي الصورة.</span>
+          <span>بصفتي وليّ أمر الطفل، أوافق على حفظ هاي الصورة.</span>
         </label>
         <button class="btn btn-coral btn-block" type="button" id="f-download" disabled>نزّل الصورة <small dir="ltr">PNG</small></button>
         <p class="note" id="f-note">علّم على الموافقة حتى يشتغل التنزيل.</p>
@@ -419,13 +419,13 @@
       <table class="spec-table">
         <thead><tr><th scope="col">اللون</th><th scope="col">الجزء</th><th scope="col">HEX</th><th scope="col">RAL <small>تقريبي</small></th><th scope="col">Pantone <small>تقريبي</small></th></tr></thead>
         <tbody>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#F4574F"></i>مرجاني</td><td data-l="الجزء">الجسم</td><td data-l="HEX" dir="ltr">#F4574F</td><td data-l="RAL تقريبي" dir="ltr">RAL 3022</td><td data-l="Pantone تقريبي" dir="ltr">178 C</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#FDB022"></i>شمسي</td><td data-l="الجزء">البطن</td><td data-l="HEX" dir="ltr">#FDB022</td><td data-l="RAL تقريبي" dir="ltr">RAL 1028</td><td data-l="Pantone تقريبي" dir="ltr">1235 C</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#2FB0A2"></i>فيروزي</td><td data-l="الجزء">الوشاح</td><td data-l="HEX" dir="ltr">#2FB0A2</td><td data-l="RAL تقريبي" dir="ltr">RAL 5018</td><td data-l="Pantone تقريبي" dir="ltr">3272 C</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#3F1236"></i>حبر</td><td data-l="الجزء">الخطوط، الرجلين، الحذاء</td><td data-l="HEX" dir="ltr">#3F1236</td><td data-l="RAL تقريبي" dir="ltr">RAL 4007</td><td data-l="Pantone تقريبي" dir="ltr">5185 C</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#F7A1A0"></i>وردي</td><td data-l="الجزء">الخدود</td><td data-l="HEX" dir="ltr">#F7A1A0</td><td data-l="RAL تقريبي" dir="ltr">RAL 3015</td><td data-l="Pantone تقريبي" dir="ltr">176 C</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#FFFDF8"></i>أبيض الكفوف</td><td data-l="الجزء">الكفوف والعيون</td><td data-l="HEX" dir="ltr">#FFFDF8</td><td data-l="RAL تقريبي" dir="ltr">RAL 9010</td><td data-l="Pantone تقريبي" dir="ltr">White</td></tr>
-          <tr><td data-l="اللون"><i class="sw" style="--c:#FEF3E2"></i>ورقي</td><td data-l="الجزء">القاعدة</td><td data-l="HEX" dir="ltr">#FEF3E2</td><td data-l="RAL تقريبي" dir="ltr">RAL 9001</td><td data-l="Pantone تقريبي" dir="ltr">7527 C</td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#F4574F"></i>مرجاني</td><td data-l="الجزء">الجسم</td><td data-l="HEX" class="v"><bdi dir="ltr">#F4574F</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 3022</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">178 C</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#FDB022"></i>شمسي</td><td data-l="الجزء">البطن</td><td data-l="HEX" class="v"><bdi dir="ltr">#FDB022</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 1028</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">1235 C</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#2FB0A2"></i>فيروزي</td><td data-l="الجزء">الوشاح</td><td data-l="HEX" class="v"><bdi dir="ltr">#2FB0A2</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 5018</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">3272 C</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#3F1236"></i>حبر</td><td data-l="الجزء">الخطوط، الرجلين، الحذاء</td><td data-l="HEX" class="v"><bdi dir="ltr">#3F1236</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 4007</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">5185 C</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#F7A1A0"></i>وردي</td><td data-l="الجزء">الخدود</td><td data-l="HEX" class="v"><bdi dir="ltr">#F7A1A0</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 3015</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">176 C</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#FFFDF8"></i>أبيض الكفوف</td><td data-l="الجزء">الكفوف والعيون</td><td data-l="HEX" class="v"><bdi dir="ltr">#FFFDF8</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 9010</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">White</bdi></td></tr>
+          <tr><td data-l="اللون"><i class="sw" style="--c:#FEF3E2"></i>ورقي</td><td data-l="الجزء">القاعدة</td><td data-l="HEX" class="v"><bdi dir="ltr">#FEF3E2</bdi></td><td data-l="RAL تقريبي" class="v"><bdi dir="ltr">RAL 9001</bdi></td><td data-l="Pantone تقريبي" class="v"><bdi dir="ltr">7527 C</bdi></td></tr>
         </tbody>
       </table>
       </div>
@@ -461,7 +461,7 @@
           <li>نحافظ على شكل القطرة والتجعيدة فوك.</li>
           <li>نستعمل ألوانها هي بس، وخط الحبر واضح.</li>
           <li>تعابير فرحانة أو هادئة أو فضولية.</li>
-          <li>على الأرضية الداكنة نضيف الهالة الكريمية.</li>
+          <li>على الأرضية الداكنة نضيف الهالة الورقية.</li>
         </ul>
       </div>
       <div class="card dd dd-dont">

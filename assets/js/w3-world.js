@@ -318,39 +318,67 @@
   };
 
   /* ------------------------------------------------------------------ bubbles */
-  function placeBubble(el, head, side, bounds, avoid) {
-    // head: viewport point above her head; side: her half-width (px). Returns viewport rect used.
+  function placeBubble(el, head, side, bounds, avoid, body) {
+    // head: viewport point above her head; side: her half-width (px). Returns the viewport rect used;
+    // r.clean is false when every slot touches copy (avoid rects without .soft), covers much of an illustration, or leaves the bounds.
     var m = 10, B = bounds || box(14, 8, vw() - 14, vh() - 8);
+    avoid = avoid || [];
     el.style.maxWidth = '';
-    var w = el.offsetWidth, h = el.offsetHeight;
-    // not enough room for the natural width on either side: narrow it to the wider side
-    var roomR = B.right - (head.x + side + m), roomL = (head.x - side - m) - B.left;
-    var aboveFree = head.y - h - 14 >= B.top && !(avoid || []).some(function (a) { return overlap(box(head.x - w / 2, head.y - h - 14, head.x + w / 2, head.y), a) > w * h * 0.05; });
-    if (!aboveFree && Math.max(roomR, roomL) < w && Math.max(roomR, roomL) >= 150) {
-      el.style.maxWidth = Math.floor(Math.max(roomR, roomL)) + 'px';
-      w = el.offsetWidth; h = el.offsetHeight;
-    }
-    var cands = [];
-    var lx = clamp(head.x - w * 0.5 - w * 0.25, B.left, B.right - w), rx = clamp(head.x - w * 0.5 + w * 0.25, B.left, B.right - w);
-    cands.push({ l: rx, t: head.y - h - 14, tail: 'down' });
-    cands.push({ l: lx, t: head.y - h - 14, tail: 'down' });
-    cands.push({ l: head.x + side + m, t: head.y + 4, tail: 'left' });
-    cands.push({ l: head.x - side - m - w, t: head.y + 4, tail: 'right' });
-    cands.push({ l: clamp(head.x - w / 2, B.left, B.right - w), t: head.y + side * 3.7, tail: "up" });
-    var best = null;
-    cands.forEach(function (c, i) {
-      var r = box(c.l, c.t, c.l + w, c.t + h);
-      var out = Math.max(0, B.left - r.left) + Math.max(0, r.right - B.right) + Math.max(0, B.top - r.top) + Math.max(0, r.bottom - B.bottom);
-      var cov = 0;
-      (avoid || []).forEach(function (a) { cov += overlap(r, a) * (a.w || 1); });
-      var score = out * 50 + cov / (w * h) * 100 + i * 2;
-      if (!best || score < best.score) best = { c: c, r: r, score: score };
+    var nat = el.offsetWidth, widths = [0];
+    [240, 200, 168].forEach(function (x) { if (x < nat - 16 && x <= B.right - B.left) widths.push(x); });
+    var best = null, bestClean = null;
+    widths.forEach(function (mw, wi) {
+      el.style.maxWidth = mw ? mw + 'px' : '';
+      var w = el.offsetWidth, h = el.offsetHeight, up = head.y - h - 14;
+      var cl = function (l) { return clamp(l, B.left, B.right - w); };
+      var cands = [
+        { l: cl(head.x - w * 0.25), t: up, tail: 'down' },
+        { l: cl(head.x - w * 0.75), t: up, tail: 'down' },
+        { l: cl(head.x - w * 0.5), t: up, tail: 'down' },
+        { l: head.x + side + m, t: head.y + 4, tail: 'left' },
+        { l: head.x - side - m - w, t: head.y + 4, tail: 'right' },
+        { l: head.x + side + m, t: head.y - h * 0.5, tail: 'left' },
+        { l: head.x - side - m - w, t: head.y - h * 0.5, tail: 'right' },
+        { l: head.x + side + m, t: head.y + side * 1.6, tail: 'left' },
+        { l: head.x - side - m - w, t: head.y + side * 1.6, tail: 'right' },
+        { l: cl(head.x - w / 2), t: head.y + side * 3.7, tail: 'up' }
+      ];
+      if (body) { // clear of her whole figure (a pointing arm or a prop reaches past her head)
+        cands.push({ l: body.right + m, t: body.top, tail: 'left' }, { l: body.left - m - w, t: body.top, tail: 'right' },
+          { l: body.right + m, t: body.top + (body.height - h) / 2, tail: 'left' }, { l: body.left - m - w, t: body.top + (body.height - h) / 2, tail: 'right' });
+      }
+      cands.forEach(function (c, i) {
+        var r = box(c.l, c.t, c.l + w, c.t + h);
+        var out = Math.max(0, B.left - r.left) + Math.max(0, r.right - B.right) + Math.max(0, B.top - r.top) + Math.max(0, r.bottom - B.bottom);
+        // a tail that cannot reach her head reads as a stray box
+        if ((c.tail === 'down' || c.tail === 'up') && (head.x < r.left + 16 || head.x > r.right - 16)) out += 40;
+        var hard = 0, soft = 0;
+        avoid.forEach(function (a) { var o = overlap(r, a); if (!o) return; if (a.soft) soft += o * (a.w || 1); else hard += o; });
+        var score = out * 50 + hard / (w * h) * 400 + soft / (w * h) * 100 + wi * 6 + i * 2;
+        var cand = { c: c, r: r, score: score, mw: mw, w: w, h: h };
+        if (!best || score < best.score) best = cand;
+        if (out < 1 && hard < 1 && soft < w * h * 0.12 && (!bestClean || score < bestClean.score)) bestClean = cand;
+      });
     });
-    var c = best.c, r = best.r;
+    var pickd = bestClean || best;
+    el.style.maxWidth = pickd.mw ? pickd.mw + 'px' : '';
+    var c = pickd.c, r = pickd.r, w = pickd.w, h = pickd.h;
     if (c.tail === 'down' || c.tail === 'up') el.style.setProperty('--tx', clamp(head.x - r.left, 22, w - 22) + 'px');
     else el.style.setProperty('--ty', clamp(head.y + side * 0.35 - r.top, 18, h - 18) + 'px');
     el.setAttribute('data-tail', c.tail);
+    r.clean = !!bestClean;
     return r;
+  }
+  /* illustrations she should not talk over (soft: a corner is fine, covering a real part of one is not) */
+  function artRects(scope) {
+    var V = box(0, 0, vw(), vh()), out = [];
+    $$('svg,img,canvas', scope).forEach(function (el) {
+      if ((layer && layer.contains(el)) || el.closest('button,a,.btn,.pill')) return;
+      var q = rect(el);
+      if (q.width * q.height < 3000 || !overlap(q, V)) return;
+      var o = box(q.left, q.top, q.right, q.bottom); o.soft = true; o.w = 1; out.push(o);
+    });
+    return out;
   }
   function popIn(el, tail) {
     if (!el.animate) return;
@@ -376,7 +404,7 @@
       spoken[text] = true;
       el.textContent = text;
       el.classList.add('on');
-      this.place();
+      if (this.place() === false) return;
       popIn(el, el.getAttribute('data-tail'));
       Snd.blip();
       clearTimeout(this.timer);
@@ -398,9 +426,11 @@
       var p = actor.vp(), k = actor.k * actor.sc, b = actor.vbox();
       var head = { x: p.x, y: b.top + 6 * k };
       var sec = perchState && perchState.el ? sectionOf(perchState.el) : null;
-      var avoid = obstacleRects(sec && sec.parentElement ? sec.parentElement : D.body, true);
+      var scope = sec && sec.parentElement ? sec.parentElement : D.body;
+      var avoid = obstacleRects(scope, true).concat(artRects(scope));
       avoid.push(b); // never over her own body
-      var r = placeBubble(this.el, head, 30 * k, null, avoid);
+      var r = placeBubble(this.el, head, 30 * k, null, avoid, b);
+      if (!r.clean) { this.el.classList.remove('on'); clearTimeout(this.timer); return false; } // no free slot: stay quiet rather than cover the copy
       var l = rect(layer);
       var s = this.el.style;
       s.left = (r.left - l.left).toFixed(1) + 'px'; s.top = (r.top - l.top).toFixed(1) + 'px';
@@ -741,7 +771,7 @@
     if (!actor.hit) {
       var h = D.createElement('button');
       h.type = 'button'; h.className = 'nq-hit';
-      h.setAttribute('aria-label', 'نقطة أجيال — اضغط حتى تحچي');
+      h.setAttribute('aria-label', 'نقطة أجيال — دوس عليها حتى تحكي');
       actor.anchor.insertBefore(h, actor.fig);
       actor.hit = h; actor.placeHit();
       bindPointer(h);
@@ -1308,7 +1338,7 @@
       var Sr = rect(P.sec);
       var avoid = obstacleRects(P.sec, false);
       avoid.push(rect(P.logo.querySelector('svg') || P.logo));
-      $$('.card', P.sec).forEach(function (c) { var q = rect(c), o = box(q.left - 6, q.top - 6, q.right + 6, q.bottom + 6); o.w = 0.8; avoid.push(o); });
+      $$('.card', P.sec).forEach(function (c) { var q = rect(c), o = box(q.left - 6, q.top - 6, q.right + 6, q.bottom + 6); o.w = 0.8; o.soft = true; avoid.push(o); });
       var cs = getComputedStyle(b);
       if (cs.position !== 'absolute' && cs.position !== 'fixed') b.style.position = 'absolute';
       if (getComputedStyle(P.sec).position === 'static') P.sec.style.position = 'relative';
@@ -1322,7 +1352,26 @@
     Snd.blip();
     var skip = $('#intro-skip');
     if (skip) { if (D.activeElement === skip && actor) { /* keep focus sensible */ skip.blur(); } skip.hidden = true; }
-    intro.timers.push(setTimeout(runOff, TIMING.runOffAfter));
+    intro.timers.push(setTimeout(afterGreet, TIMING.runOffAfter));
+  }
+
+  /* after the hello: go to a perch if one is on screen; otherwise stay on the ground, breathing and blinking, until the visitor scrolls */
+  function perchOnScreen() {
+    return perchList().some(function (el) { var q = rect(el); return q.height > 0 && q.bottom > 0 && q.top < vh() * 0.8; });
+  }
+  function afterGreet() {
+    if (!intro || intro.done) return;
+    if (perchOnScreen()) { runOff(); return; }
+    intro.waiting = true;
+    var b = $('#intro-bubble');
+    if (b && !b.hidden) {
+      if (b.animate && !REDUCE) { var a = b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 }); a.onfinish = function () { b.hidden = true; }; }
+      else b.hidden = true;
+    }
+    actor.each(function (c) { c.stop(); });
+    actor.pose('idle', REDUCE ? 0 : 420);
+    scheduleBlink();
+    wake(500);
   }
 
   function skipIntro() {
@@ -1340,6 +1389,9 @@
     if (!intro || intro.done) return;
     if ((W.scrollY || D.documentElement.scrollTop) < 30) return;
     if (!intro.greeted) skipIntro();
+    // nothing to go to yet and her ground is still on screen: keep standing there
+    var g = $('#intro .intro-ground');
+    if (g && !perchOnScreen()) { var q = rect(g); if (q.bottom > 60 && q.top < vh()) return; }
     runOff();
   }
 
@@ -1355,6 +1407,7 @@
       else b.hidden = true;
     }
     var skip = $('#intro-skip'); if (skip) skip.hidden = true;
+    var gr = $('#intro .intro-ground'); if (gr) gr.classList.add('is-left');
     actor.each(function (c) { c.stop(); });
     stopMotion();
     becomeCompanion();
@@ -1422,10 +1475,11 @@
   /* small public surface for the page (optional) */
   W.NqWorld = W.W3World = {
     say: function (text) { if (actor && mode === 'companion') Bub.say(text); },
-    celebrate: function () {
+    celebrate: function (ctx) { // ctx: a NUQTA_LINES group for this moment ('game', 'passport'…); falls back to 'celebrate'
       if (!actor || mode !== 'companion' || !actor.shown || dragging) return;
-      Bub.say(pick('celebrate'));
-      if (!REDUCE) { actor.play('cheer'); setTimeout(function () { if (perchState && perchState.res && !dragging) actor.pose(perchState.res.pose, 300); }, 2200); }
+      Bub.say(pick(ctx && (W.NUQTA_LINES || {})[ctx] && W.NUQTA_LINES[ctx].length ? ctx : 'celebrate'));
+      if (!REDUCE && perchState && perchState.res && perchState.res.pose === 'hang') swing(14); // hanging from a card: a happy swing, not a cheer that drops her legs over the copy
+      else if (!REDUCE) { actor.play('cheer'); setTimeout(function () { if (perchState && perchState.res && !dragging) actor.pose(perchState.res.pose, 300); }, 2200); }
       Snd.boing();
     },
     skip: function () { skipIntro(); runOff(); },

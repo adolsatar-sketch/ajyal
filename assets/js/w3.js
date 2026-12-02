@@ -448,7 +448,7 @@
             say('هههه! لقيتهن كلهن، شاطر!');
             if (ctl) { ctl.setExpr('laugh'); ctl.play('cheer'); setTimeout(function () { if (ctl) { ctl.stop(); ctl.setPose('celebrate', 300); } }, 3300); }
             burst(board);
-            if (window.W3World && W3World.celebrate) W3World.celebrate(); // the companion cheers too
+            if (window.W3World && W3World.celebrate) W3World.celebrate('game'); // the companion cheers too
           } else say('لقيت ' + arNum(found) + ' من ' + arNum(5));
         });
         dotsBox.appendChild(b);
@@ -476,7 +476,7 @@
     }
     btn.addEventListener('click', function () {
       n = n >= poses.length ? 0 : n + 1; render(true);
-      if (n === poses.length && window.W3World && W3World.celebrate) W3World.celebrate();
+      if (n === poses.length && window.W3World && W3World.celebrate) W3World.celebrate('passport');
     });
     render(false);
   })();
@@ -507,10 +507,10 @@
         ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(63,18,54,.09)';
         for (var yy = 18; yy < H; yy += 36) for (var xx = 18; xx < W; xx += 36) { ctx.beginPath(); ctx.arc(xx, yy, 2.6, 0, 7); ctx.fill(); }
-        var top = story ? 200 : 64;
-        var lw = story ? 560 : 500, lh = lw * 616.2 / 2227.9;
+        var top = story ? 260 : 64; // story: clear of the app's top and bottom overlays
+        var lw = story ? 520 : 500, lh = lw * 616.2 / 2227.9;
         if (logo) ctx.drawImage(logo, (W - lw) / 2, top, lw, lh);
-        var fx = 96, fy = top + lh + (story ? 70 : 44), fw = W - 192, fh = story ? 1000 : 700;
+        var fx = 96, fy = top + lh + (story ? 56 : 44), fw = W - 192, fh = story ? 840 : 700;
         // ink shadow + frame
         ctx.fillStyle = C.ink; rrect(fx + 16, fy + 18, fw, fh, 46); ctx.fill();
         ctx.fillStyle = C.sunL; rrect(fx, fy, fw, fh, 46); ctx.fill();
@@ -534,7 +534,7 @@
         if (nqi) ctx.drawImage(nqi, fx - 60, fy + fh - ns * 0.86, ns, ns);
         // name ribbon
         var name = (nameIn.value || '').trim();
-        var ry = fy + fh + (story ? 90 : 62), rh = story ? 150 : 130, rw = W - 260, rx = 130;
+        var ry = fy + fh + (story ? 70 : 62), rh = story ? 140 : 130, rw = W - 260, rx = 130;
         ctx.fillStyle = C.ink; rrect(rx + 10, ry + 12, rw, rh, rh / 2); ctx.fill();
         ctx.fillStyle = C.sun; rrect(rx, ry, rw, rh, rh / 2); ctx.fill(); ctx.lineWidth = 9; ctx.stroke();
         ctx.textAlign = 'center'; ctx.direction = 'rtl';
@@ -543,10 +543,10 @@
         ctx.fillStyle = name ? C.ink : 'rgba(63,18,54,.38)';
         ctx.fillText(txt, W / 2, ry + rh / 2 + fs * 0.36);
         ctx.fillStyle = C.ink; ctx.font = '700 ' + (story ? 46 : 40) + 'px Tajawal';
-        var ly = ry + rh + (story ? 90 : 66);
+        var ly = ry + rh + (story ? 76 : 66);
         ctx.fillText('زيارة اليوم بعيادة أجيال', W / 2, ly);
         var dt = dateText();
-        if (dt) { ctx.font = '500 ' + (story ? 38 : 34) + 'px Tajawal'; ctx.fillStyle = C.ink2; ctx.fillText('التاريخ: ' + dt, W / 2, ly + (story ? 64 : 54)); }
+        if (dt) { ctx.font = '500 ' + (story ? 38 : 34) + 'px Tajawal'; ctx.fillStyle = C.ink2; ctx.fillText('التاريخ: ' + dt, W / 2, ly + (story ? 58 : 54)); }
         cv.setAttribute('aria-label', 'معاينة الإطار' + (name ? ': ' + name : ''));
       });
     }
