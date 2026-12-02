@@ -3,232 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أجيال | AJYAL — المقارنة</title>
-<meta name="theme-color" content="#F3F1EE">
+<title>أجيال | AJYAL — مقارنة الهويتين</title>
+<meta name="description" content="الهوية الأولى بعد التعديلات والهوية الثانية «أجيال بحروفها»، جنباً إلى جنب.">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="stylesheet" href="assets/css/compare.css">
 <link rel="stylesheet" href="assets/css/fonts1.css">
-<link rel="stylesheet" href="assets/css/fonts2.css">
+<link rel="stylesheet" href="assets/css/fonts-w2.css">
 <script src="assets/js/brand1.js"></script>
-<script src="assets/js/brand2.js"></script>
 <script src="assets/js/identity1-parts.js"></script>
-<script src="assets/js/mocks2.js"></script>
-<style>
-:root{--bg:#F3F1EE;--ink:#2B2A2E;--mute:#6E6A70;--line:#E2DED9;--frame:#F6F5F3;--r:22px;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:128px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.t-color{--c1:#1C5FAD;--c2:#2F8A47;--c3:#F2A33C;--wa:#13235B;--wd:#F2A33C;--we:#1C5FAD;--ws:#13235B}
-.t-rev{--c1:#fff;--c2:#7FD39A;--c3:#F2A33C;--wa:#fff;--wd:#F2A33C;--we:#BFD9F5;--ws:#fff}
-.lg{display:block;overflow:visible}
-.top{position:sticky;top:0;z-index:40;background:rgba(243,241,238,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1220px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.top .back{font:500 13.5px Plex;text-decoration:none;color:var(--mute);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
-.top .back:hover{color:var(--ink)}
-.crit{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.crit::-webkit-scrollbar{display:none}
-.crit a{flex:none;font:500 13px Plex;color:var(--mute);text-decoration:none;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.crit a:hover,.crit a.on{background:var(--ink);color:#fff}
-.mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
-.mode button{border:0;background:transparent;font:500 13px Plex;color:var(--mute);padding:6px 12px;border-radius:999px;cursor:pointer}
-.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
-.wrap{max-width:1220px;margin:0 auto;padding:0 16px}
-header.hd{text-align:center;padding:56px 0 18px}
-header.hd .eyebrow{font:500 13px Plex;letter-spacing:.14em;color:var(--mute)}
-header.hd h1{font:300 clamp(30px,5vw,52px)/1.3 Alexandria,Plex;margin:8px 0}header.hd h1 b{font-weight:500}
-header.hd p{color:var(--mute);max-width:680px;margin:0 auto}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 6px;position:sticky;top:58px;z-index:30}
-.legend div{display:flex;align-items:center;gap:10px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px Plex;box-shadow:0 6px 18px rgba(0,0,0,.04)}
-.legend i{width:12px;height:14px;border-radius:6px 6px 2px 2px}
-.legend a{font-size:12.5px;color:var(--mute);margin-inline-start:6px}
-section.row{padding:44px 0 26px;border-bottom:1px solid var(--line)}
-.row h2{font:500 clamp(21px,2.6vw,28px)/1.4 Alexandria,Plex;margin:0 0 4px}
-.row .q{color:var(--mute);margin:0 0 18px;font-size:15px}
-.row .n{font:400 15px Fraunces,serif;color:var(--mute);margin-inline-end:8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pn{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;transition:opacity .45s,transform .45s}
-.pn .tg{font:500 12px Plex;color:var(--mute);display:flex;align-items:center;gap:8px}
-.pn .tg i{width:10px;height:12px;border-radius:5px 5px 2px 2px}
-.fr{background:var(--frame);border:1px solid #ECE9E5;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
-.fr.h1{height:200px}.fr.h2{height:260px}.fr.h3{height:150px}
-.fr svg{max-width:100%;max-height:100%}
-.fr.pic{padding:0;aspect-ratio:4/3;height:auto}.fr.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.fr.mock{height:250px;padding:10px}.fr.mock svg{width:100%;height:100%}
-.pn h3{font:500 17px Alexandria,Plex;margin:0}
-.pn p{margin:0;font-size:14.5px;color:#4A464D}
-.pn ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:#4A464D}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.trio .fr{height:120px;padding:10px}
-.trio small{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
-.pal{display:flex;height:96px;border-radius:14px;overflow:hidden;border:1px solid #ECE9E5}
-.pal i{display:flex;align-items:flex-end;padding:8px;font:500 11px Plex;font-style:normal}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12.5px;padding:2px 11px;border-radius:999px;background:var(--frame);border:1px solid #ECE9E5}
-.spec{background:var(--frame);border:1px solid #ECE9E5;border-radius:16px;padding:16px 18px}
-.spec small{display:block;font:500 11.5px Plex;color:var(--mute);margin-bottom:2px}
-.fr canvas{display:block;width:auto;height:auto;max-width:100%;max-height:440px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.words{display:flex;flex-wrap:wrap;gap:8px}.words b{font:500 15px Alexandria,Plex;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--frame)}
-blockquote{margin:0;padding:14px 18px;border-inline-start:3px solid var(--c);background:var(--frame);border-radius:12px;font:400 17px/1.7 Alexandria,Plex}
-/* flip mode */
-body.flip .pair{grid-template-columns:1fr}
-body.flip .legend{grid-template-columns:1fr}
-body.flip[data-show="1"] [data-w="2"],body.flip[data-show="2"] [data-w="1"]{display:none}
-.flipbtn{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(200%);opacity:0;visibility:hidden;z-index:50;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff;font:500 15px Plex;cursor:pointer;box-shadow:0 14px 36px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility .3s}
-body.flip .flipbtn{transform:translateX(-50%);opacity:1;visibility:visible}
-.flipbtn i{width:12px;height:14px;border-radius:6px 6px 2px 2px}
-body.flip .pn{animation:fade .45s ease}@keyframes fade{from{opacity:.2;transform:translateY(6px)}}
-/* closing */
-.close{text-align:center;padding:70px 0 90px}
-.close h2{font:300 clamp(26px,4vw,44px)/1.4 Alexandria,Plex;margin:0 0 10px}
-.close p{color:var(--mute);max-width:620px;margin:0 auto 22px}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto}
-.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 14px;cursor:pointer;font:500 16px Plex;color:var(--ink);transition:.3s}
-.pick button:hover{border-color:#BDB6AF}
-.pick button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
-.pick button svg{height:64px;width:auto}
-.pick small{color:var(--mute);font-size:13px}
-.note{max-width:760px;margin:16px auto 0}
-.note textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:400 15px Plex;color:var(--ink);background:#fff;resize:vertical}
-.revisit{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.revisit a{text-decoration:none;font:500 14px Plex;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff}
-@media(max-width:760px){.pair,.legend{grid-template-columns:1fr 1fr;gap:10px}.pn{padding:12px;gap:10px}.fr.h1{height:130px}.fr.h2{height:170px}.fr.mock{height:170px}.trio{grid-template-columns:1fr}.trio .fr{height:90px}.legend div{font-size:12.5px;padding:6px 8px}.legend a{display:none}.pn p,.pn ul{font-size:13.5px}.pal{height:70px}.pal i{font-size:0}.pick{grid-template-columns:1fr}.top .in{gap:6px}.crit{order:3;flex-basis:100%}}
-@media(max-width:460px){.pair{grid-template-columns:1fr}.legend{display:none}}
-</style>
+<script src="assets/js/aj2.js"></script>
+<script src="assets/js/w2-mocks.js"></script>
 </head>
 <body data-show="1">
 <div class="top"><div class="in">
   <a class="back" href="index.html">← شاشة الاختيار</a>
-  <nav class="crit" aria-label="معايير المقارنة"><a href="#c1">الرمز</a><a href="#c2">الألوان</a><a href="#c3">الخطوط والاسم</a><a href="#c4">العناصر والتصوير</a><a href="#c5">التطبيقات</a><a href="#c6">صورة الطفل</a><a href="#c7">الشخصية</a><a href="#close">السؤال</a></nav>
-  <div class="mode" role="group" aria-label="طريقة العرض"><button type="button" data-m="side" aria-pressed="true">جنبًا إلى جنب</button><button type="button" data-m="flip" aria-pressed="false">تبديل سريع</button></div>
+  <nav class="crit" aria-label="معايير المقارنة">
+    <a href="#c1"><b>01</b>الشعار</a><a href="#c2"><b>02</b>الفكرة</a><a href="#c3"><b>03</b>الألوان</a><a href="#c4"><b>04</b>الخطوط</a><a href="#c5"><b>05</b>الطابع</a><a href="#c6"><b>06</b>التطبيقات</a><a href="#c7"><b>07</b>التحوّل</a><a href="#close">السؤال</a>
+  </nav>
+  <div class="mode" role="group" aria-label="طريقة العرض"><button type="button" data-m="side" aria-pressed="true">جنباً إلى جنب</button><button type="button" data-m="flip" aria-pressed="false">تبديل سريع</button></div>
 </div></div>
 
-<div class="wrap">
+<main class="wrap">
 <header class="hd">
-  <div class="eyebrow">الفصل الختامي</div>
-  <h1>هويتان، <b>جنبًا إلى جنب</b></h1>
-  <p>كل مقارنة هنا بالمقاس نفسه والخلفية نفسها والخامة نفسها. استعمل «تبديل سريع» لترى الهويتين في الإطار نفسه واحدة بعد الأخرى.</p>
+  <div class="eyebrow"><i></i>مقارنة الهويتين<i></i></div>
+  <h1>أجيال بصورتين، <b>جنباً إلى جنب</b></h1>
+  <p>الهوية الأولى بعد تعديلاتكم، والهوية الثانية «أجيال بحروفها». كل مقارنة هنا بالمقاس نفسه والخلفية نفسها والخامة نفسها، حتى يكون الحكم للعين وحدها.</p>
+  <p class="how">جرّب «تبديل سريع» لترى الهويتين في الإطار نفسه، واحدة بعد الأخرى.</p>
 </header>
-<div class="legend">
-  <div data-w="1"><i style="background:#1C5FAD"></i>الهوية الأولى — أجيال التي كبرت معنا<a href="identity-1.html">زيارة</a></div>
-  <div data-w="2"><i style="background:#3B293D"></i>الهوية الثانية — عتبة أجيال<a href="identity-2.html">زيارة</a></div>
+
+<div class="legend" aria-hidden="false">
+  <div data-w="1"><span class="mk" data-b1i="symM"></span><span class="nm">الهوية الأولى<small>أجيال التي كبرت ويانا — بعد التعديلات</small></span><a href="identity-1.html">زيارة</a></div>
+  <div data-w="2"><span class="mk" data-aj="icon"></span><span class="nm">الهوية الثانية<small>أجيال بحروفها</small></span><a href="identity-2.html">زيارة</a></div>
 </div>
 
-<section class="row" id="c1"><h2><span class="n">01</span>قصة الرمز وشكل الشعار</h2><p class="q">ما الفكرة التي يحملها الرمز، وكيف تُرى؟</p>
- <div class="pair">
-  <div class="pn" data-w="1" style="--c:#1C5FAD"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="fr h1" data-b1="sym" data-s="150"></div><div class="fr h3" data-b1="lkH" data-s="260"></div>
-   <blockquote>«أجيال تحتضن الطفل من أول زيارة، وتبني معه علاقة أمان تكبر وياه.»</blockquote>
-   <ul><li>ضرس مفتوح من الأسفل: حضنٌ لا يُغلق على الطفل.</li><li>ثلمة القمة تشير إلى رأس الطفل.</li><li>طفل بذراعين مرفوعتين وبرعم ينمو.</li></ul></div>
-  <div class="pn" data-w="2" style="--c:#3B293D"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="fr h1" data-b2="sym" data-s="150"></div><div class="fr h3" data-b2="H" data-s="260"></div>
-   <blockquote>«كل علاقة مطمئنة تبدأ بخطوة صغيرة يعبرها الطفل براحته.»</blockquote>
-   <ul><li>عتبة مفتوحة صلبة: مدخل يرحّب ولا يستعجل.</li><li>مسار يأتي من الخارج ويعبرها فيصير ضوءًا.</li><li>يرتفع بهدوء في نهايته: ارتياح وثقة تكبر.</li></ul></div>
- </div></section>
-
-<section class="row" id="c2"><h2><span class="n">02</span>لوحة الألوان</h2><p class="q">اللون الأساسي، ولون الإبراز، ونسب الاستخدام.</p>
- <div class="pair">
-  <div class="pn" data-w="1"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div>
-   <div class="pal"><i style="flex:22;background:#1C5FAD;color:#fff">#1C5FAD</i><i style="flex:12;background:#13235B;color:#fff">#13235B</i><i style="flex:8;background:#2F8A47;color:#fff">#2F8A47</i><i style="flex:4;background:#F2A33C"></i><i style="flex:30;background:#FBF6EA;color:#13235B">#FBF6EA</i></div>
-   <div class="chips"><span>أزرق أجيال — الإطار</span><span>كحلي الاسم</span><span>أخضر النمو</span><span>برتقالي الطفل ≤ 3%</span><span>كريمي</span></div>
-   <p>عالم أزرق-أخضر مشرق، قريب من ألوان اللافتة الحالية، مع نقطة دافئة واحدة.</p></div>
-  <div class="pn" data-w="2"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div>
-   <div class="pal"><i style="flex:22;background:#3B293D;color:#F7F3EE">#3B293D</i><i style="flex:12;background:#D8CEDF;color:#3B293D">#D8CEDF</i><i style="flex:8;background:#29262B;color:#fff">#29262B</i><i style="flex:6;background:#D47F6D"></i><i style="flex:30;background:#F7F3EE;color:#3B293D">#F7F3EE</i></div>
-   <div class="chips"><span>برقوقي حبري — الأساس</span><span>ليلكي رمادي</span><span>فحمي للنص</span><span>مرجاني ≤ 6%</span><span>أبيض طباشيري</span></div>
-   <p>عالم دافئ وعميق، بعيد عن ألوان العيادات الطبية، مع لمسة مرجانية واحدة للمسار.</p></div>
- </div></section>
-
-<section class="row" id="c3"><h2><span class="n">03</span>الخطوط وطريقة كتابة الاسم</h2><p class="q">كيف يُكتب «أجيال / AJYAL»، وبأي صوت تتكلم العناوين والنصوص.</p>
- <div class="pair">
-  <div class="pn" data-w="1"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="fr h3" data-b1="lkW" data-s="200"></div>
-   <div class="spec" style="font-family:Rubik"><small>Rubik 700 · عنوان</small><div style="font:700 26px/1.4 Rubik;color:#13235B">حيث تكبر الابتسامة</div><small style="margin-top:8px">Rubik 500 · نص</small><div style="font:500 15px/1.75 Rubik;color:#13235B">نشرح لطفلك كل خطوة قبل أن نبدأها.</div></div>
-   <p>اسم مرسوم يدويًا بوزن واحد، والنقطة البرتقالية في الاسم؛ جذع اللام فوق J والألف فوق L. خط واحد (Rubik) للعربي والإنجليزي.</p></div>
-  <div class="pn" data-w="2"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="fr h3" data-b2="W" data-s="200"></div>
-   <div class="spec"><small>Alexandria 300 · عنوان</small><div style="font:300 26px/1.4 Alexandria;color:#3B293D">أول خطوة للأمان</div><small style="margin-top:8px">IBM Plex Sans Arabic · نص</small><div style="font:400 15px/1.75 Plex;color:#29262B">نشرح لطفلك كل خطوة قبل أن نبدأها.</div></div>
-   <p>ألف كاملة القامة وهمزة على مستوى قمة العتبة، وقاعدة الاسم عند نهاية المسار، وAJYAL بخط Fraunces على خط الأرض. ثلاثة خطوط بأدوار واضحة.</p></div>
- </div></section>
-
-<section class="row" id="c4"><h2><span class="n">04</span>العناصر البصرية والتصوير</h2><p class="q">ما الذي يخرج من الرمز ليصير نظامًا، وكيف تبدو الصور.</p>
- <div class="pair">
-  <div class="pn" data-w="1"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="trio" id="el1"></div>
-   <p><b>التصوير:</b> بمستوى عين الطفل، الطبيب والطفل متقاربان، تعابير حقيقية، وتفاصيل المكان ورسوم الأطفال. الصور داخل إطار بثلمة الضرس.</p></div>
-  <div class="pn" data-w="2"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="trio" id="el2"></div>
-   <p><b>التصوير:</b> بمستوى عين الطفل، الطبيب والطفل في مستوى واحد، لحظات حقيقية، والمكان ورسومات الأطفال. الصور داخل قمة العتبة بدفء خفيف.</p></div>
- </div></section>
-
-<section class="row" id="c5"><h2><span class="n">05</span>التطبيقات على العيادة والسوشيال ميديا</h2><p class="q">اللافتة الحقيقية نفسها، ثم ثلاث نقاط تماسّ بالمقاس نفسه.</p>
- <div class="pair">
-  <div class="pn" data-w="1"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="fr pic"><img src="assets/img/sign-identity-1.jpg" alt="اللافتة بالهوية الأولى"></div>
-   <div class="fr mock" data-m1="بطاقة موعد"></div><div class="fr mock" data-m1="منشور تعليمي"></div><div class="fr mock" data-m1="الصورة الشخصية"></div></div>
-  <div class="pn" data-w="2"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="fr pic"><img src="assets/img/sign-identity-2.jpg" alt="اللافتة بهوية عتبة أجيال"></div>
-   <div class="fr mock" data-m2="card"></div><div class="fr mock" data-m2="post"></div><div class="fr mock" data-m2="avatar"></div></div>
- </div></section>
-
-<section class="row" id="c6"><h2><span class="n">06</span>فورمة صورة الطفل</h2><p class="q">المنشور نفسه (4:5) بالاسم نفسه، كما يخرج من أداة كل هوية.</p>
- <div class="pair">
-  <div class="pn" data-w="1"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="fr" style="padding:18px"><canvas id="f1"></canvas></div><p>إطار ناعم بثلمة الضرس العلوية، ونقطة برتقالية بجانب الاسم.</p></div>
-  <div class="pn" data-w="2"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="fr" style="padding:18px"><canvas id="f2"></canvas></div><p>الطفل داخل قمة العتبة، والمسار المرجاني يمرّ تحت الاسم ويرتفع عند نهايته.</p></div>
- </div>
- <p style="text-align:center;margin-top:14px"><label style="font-size:14px;color:var(--mute)">جرّب اسمًا: <input id="fn" value="اسم الطفل" maxlength="26" style="font:500 15px Plex;padding:6px 12px;border:1px solid var(--line);border-radius:10px"></label></p>
-</section>
-
-<section class="row" id="c7"><h2><span class="n">07</span>شخصية كل هوية والانطباع الذي تتركه</h2><p class="q">ليست أحكامًا؛ وصفٌ لما يقوله كل اتجاه قبل أن يُقرأ.</p>
- <div class="pair">
-  <div class="pn" data-w="1" style="--c:#1C5FAD"><div class="tg"><i style="background:#1C5FAD"></i>الهوية الأولى</div><div class="words"><b>مألوفة</b><b>ودودة</b><b>مشرقة</b><b>طبية بلطف</b></div>
-   <blockquote>«هذي أجيال… بس أحلى.»</blockquote><p>تطوّر لا ثورة: تحافظ على ما عرفه الناس من الضرس والأزرق والأخضر، وتصقله. الانتقال إليها سلس لمن يعرف اللافتة الحالية، وتبقى قريبة من الصورة المعتادة لعيادات الأسنان.</p></div>
-  <div class="pn" data-w="2" style="--c:#3B293D"><div class="tg"><i style="background:#3B293D"></i>الهوية الثانية</div><div class="words"><b>دافئة</b><b>هادئة</b><b>راقية</b><b>جديدة</b></div>
-   <blockquote>«أول خطوة للأمان.»</blockquote><p>بداية جديدة: تحكي الرحلة والمكان بدل السن، وتبتعد عن صورة العيادة المعتادة. تحتاج وقتًا كي يألفها الناس، وتقدّم أجيال بصورة مختلفة.</p></div>
- </div></section>
-
-<section class="close" id="close">
-  <h2>أيّ الهويتين أقرب إلى روح أجيال؟</h2>
-  <p>خذ وقتك. يمكنك العودة إلى أي عالم، أو إلى أي معيار أعلاه، قبل أن تقرر.</p>
-  <div class="pick" role="group" aria-label="اختيار الهوية">
-    <button type="button" data-pick="1" aria-pressed="false" style="--c:#1C5FAD"><span data-b1="sym" data-s="64"></span>الهوية الأولى<small>أجيال التي كبرت معنا</small></button>
-    <button type="button" data-pick="2" aria-pressed="false" style="--c:#3B293D"><span data-b2="sym" data-s="64"></span>الهوية الثانية<small>عتبة أجيال</small></button>
+<!-- 01 -->
+<section class="row" id="c1">
+  <div class="rh"><span class="n">01</span><h2>الشعار العربي والإنكليزي</h2></div>
+  <p class="q">الشعار الأفقي كاملاً على الأرضية نفسها، ثم معكوساً على لون الهوية، ثم بأحجام الأيقونة الصغيرة.</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <div class="fr lg white" data-b1="lkH"></div>
+      <div class="sub">
+        <div class="rev" data-b1="lkH" data-t="rev"></div>
+        <div class="icons">
+          <figure><span class="tile s72" data-b1i="sym"></span><figcaption>أيقونة التطبيق</figcaption></figure>
+          <figure><span class="tile s44 round" data-b1i="symM"></span><figcaption>صورة الحساب</figcaption></figure>
+          <figure><span class="tile s28" data-b1i="symM"></span><figcaption>أصغر حجم</figcaption></figure>
+        </div>
+      </div>
+      <div class="chips"><span>ضرس يحتضن طفلاً</span><span>نقطة الجيم نيلية</span><span>جسر أ ← L</span><span>جسر ل ← J</span></div>
+      <p>رمز وكلمة: الضرس يُعرف من بعيد، والاسم يُقرأ بلغتين يربط بينهما لون واحد وجسران رفيعان.</p>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <div class="fr lg white" data-aj="H"></div>
+      <div class="sub">
+        <div class="rev" data-aj="H" data-t="rev"></div>
+        <div class="icons">
+          <figure><span class="tile s72" data-aj="icon"></span><figcaption>أيقونة التطبيق</figcaption></figure>
+          <figure><span class="tile s44 round" data-aj="icon"></span><figcaption>صورة الحساب</figcaption></figure>
+          <figure><span class="tile s28" data-aj="icon"></span><figcaption>أصغر حجم</figcaption></figure>
+        </div>
+      </div>
+      <div class="chips"><span>الاسم وحده هو الشعار</span><span>نقطة الجيم مرجانية</span><span>AJYAL بحروف دائرية</span><span>أيقونة «أجـ» من الاسم</span></div>
+      <p>كلمة بلا رمز منفصل: الحروف نفسها هي الصورة، وأيقونتها «أجـ» مقطوعة من الاسم مع نقطته.</p>
+    </article>
   </div>
-  <div class="note"><textarea id="note" placeholder="ملاحظاتك (اختياري): ما الذي شعرت به أمام كل هوية؟"></textarea></div>
-  <div class="revisit"><a href="identity-1.html">زيارة الهوية الأولى</a><a href="identity-2.html">زيارة الهوية الثانية</a><a href="index.html">شاشة الاختيار</a></div>
 </section>
-</div>
+
+<!-- 02 -->
+<section class="row" id="c2">
+  <div class="rh"><span class="n">02</span><h2>فكرة كل هوية وقصتها</h2></div>
+  <p class="q">ما الذي تحكيه كل هوية قبل أن تُقرأ؟</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <div class="story-v">
+        <figure class="fr white" style="margin:0"><span data-b1i="sym" style="display:block;width:100%;height:100%"></span><figcaption>الضرس الحاضن</figcaption></figure>
+        <figure class="fr white" style="margin:0" id="s1d"><figcaption>اللمسة الجديدة</figcaption></figure>
+      </div>
+      <blockquote>أجيال تحتضن الطفل من أول زيارة، وتكبر وياه.</blockquote>
+      <ul>
+        <li><b>الضرس الحاضن والطفل:</b> ضرس مفتوح من الأسفل يحتضن طفلاً بذراعين مرفوعتين، كأنه يقول «أنت بأمان هنا».</li>
+        <li><b>تطوّر لا ثورة:</b> تبقى قريبة من اللافتة التي يعرفها الناس، بألوانها وروحها، لكن أنظف وأدق.</li>
+        <li><b>لمسة الجيم والألف واللام:</b> نقطة الجيم تأخذ لون الحروف الإنكليزية فتربط اللغتين، وجسران رفيعان يصلان الألف بحرف <span dir="ltr">L</span> واللام بحرف <span dir="ltr">J</span>.</li>
+      </ul>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <div class="story-v">
+        <figure class="fr white" style="margin:0"><span data-aj="icon" style="display:block;width:100%;height:100%"></span><figcaption>النقطة والحرف</figcaption></figure>
+        <figure class="fr white" style="margin:0" id="s2d"><figcaption>قلم واحد يرسم الاسم</figcaption></figure>
+      </div>
+      <blockquote>اسم أجيال يُرسم حرفاً حرفاً، ويصير هو الصورة.</blockquote>
+      <ul>
+        <li><b>الاسم هو البطل:</b> لا ضرس ولا رمز منفصل؛ كلمة «أجيال» نفسها هي ما يبقى في ذاكرة الطفل وأهله.</li>
+        <li><b>حروف مرسومة خصيصاً:</b> قلم دائري واحد بعرض ثابت، وزوايا ناعمة، وهمزة مفتوحة، وحروف إنكليزية مرسومة بالروح نفسها.</li>
+        <li><b>نقطة أجيال:</b> نقطة الجيم المرجانية هي توقيع الهوية، ومنها وُلدت شخصية «نقطة» في عالمها الخاص.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="row" id="c3">
+  <div class="rh"><span class="n">03</span><h2>الألوان</h2></div>
+  <p class="q">اللوحة كاملة، ونسبة حضور كل لون في الاستخدام اليومي.</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <div class="bar" data-pal="1"></div>
+      <div class="sw" data-sw="1"></div>
+      <p>عالم أزرق وأخضر مشرق وواضح، قريب من اللافتة الحالية، بلمسة دافئة واحدة في رأس الطفل.</p>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <div class="bar" data-pal="2"></div>
+      <div class="sw" data-sw="2"></div>
+      <p>لوحة دافئة ومرحة تبتعد عن أزرق العيادات المعتاد، يمسكها البرقوقي الداكن وتضيئها ثلاثة ألوان صغيرة.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="row" id="c4">
+  <div class="rh"><span class="n">04</span><h2>الخطوط</h2></div>
+  <p class="q">الجمل نفسها، كلٌّ بخطوط هويته.</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <div class="type">
+        <div class="big"><span class="g">أجيال</span><span class="gl">Aa</span></div>
+        <div class="ln"><small>عنوان — <em>Rubik 700</em></small><div class="t-h">زيارة أولى بلا خوف</div></div>
+        <div class="ln"><small>نص — <em>Rubik 500</em></small><div class="t-b">نشرح لطفلك كل خطوة قبل أن نبدأها، ونمشي على راحته.</div></div>
+        <div class="ln"><small>إنكليزي — <em>Rubik 500</em></small><div class="t-l">Pediatric Dentistry · First visit, no fear</div></div>
+      </div>
+      <p>عائلة خط واحدة للعربي والإنكليزي: هادئة، مستديرة قليلاً، وسهلة القراءة في كل حجم.</p>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <div class="type">
+        <div class="big"><span class="g">أجيال</span><span class="gl">Aa</span></div>
+        <div class="ln"><small>عنوان — <em>Baloo Bhaijaan 2 · 800</em></small><div class="t-h">زيارة أولى بلا خوف</div></div>
+        <div class="ln"><small>نص — <em>Readex Pro 400</em></small><div class="t-b">نشرح لطفلك كل خطوة قبل أن نبدأها، ونمشي على راحته.</div></div>
+        <div class="ln"><small>إنكليزي — <em>Fredoka 600</em></small><div class="t-l">Pediatric Dentistry · First visit, no fear</div></div>
+      </div>
+      <p>ثلاثة خطوط بأدوار واضحة: عناوين ممتلئة مستديرة تشبه حروف الشعار، ونص هادئ مريح، وإنكليزي دائري مرح.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="row" id="c5">
+  <div class="rh"><span class="n">05</span><h2>الطابع والشعور</h2></div>
+  <p class="q">وصفٌ لا حكم: ما الذي تقوله كل هوية، وما الذي تكسبه، وما الذي تتنازل عنه.</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <div class="words"><b>مألوفة</b><b>مطمئنة</b><b>واضحة</b><b>طبية بلطف</b></div>
+      <div class="trade">
+        <div><small>ما تكسبه</small><p>استمرارية مع ما يعرفه المراجعون اليوم، وانتقال سلس بلا مفاجأة.</p></div>
+        <div><small>ما تتنازل عنه</small><p>تبقى قريبة من الصورة المعتادة لعيادات الأسنان، فيقلّ ما يميّزها بين غيرها.</p></div>
+      </div>
+      <p class="fits">أقرب إذا كانت الأولوية: الاستمرارية والثقة بما بُني حتى الآن.</p>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <div class="words"><b>مرحة</b><b>دافئة</b><b>جديدة</b><b>خاصة بأجيال</b></div>
+      <div class="trade">
+        <div><small>ما تكسبه</small><p>صوت خاص يُعرف من الاسم وحده، وقصة قريبة من الطفل يحبّ أن يراها.</p></div>
+        <div><small>ما تتنازل عنه</small><p>بداية جديدة تحتاج وقتاً حتى يألفها من يعرف اللافتة الحالية.</p></div>
+      </div>
+      <p class="fits">أقرب إذا كانت الأولوية: حضور جديد ولافت يحمل اسم أجيال وحده.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="row" id="c6">
+  <div class="rh"><span class="n">06</span><h2>أمثلة استخدام حقيقية</h2></div>
+  <p class="q">اللافتة الحقيقية نفسها، ثم منشور وقصة وبطاقة موعد بالمقاس نفسه.</p>
+  <div class="pair">
+    <article class="pn rv" data-w="1">
+      <div class="tg"><i></i>الهوية الأولى — بعد التعديلات</div>
+      <figure class="sign"><img src="assets/img/sign-identity-1.jpg" alt="لافتة العيادة بالهوية الأولى بعد التعديلات" loading="lazy" width="1400" height="1050"></figure>
+      <div class="apps">
+        <figure class="ap post"><div class="scr" data-m1="منشور تعليمي"></div><figcaption>منشور</figcaption></figure>
+        <figure class="ap story"><div class="scr" data-m1="قصة إنستغرام"></div><figcaption>قصة</figcaption></figure>
+      </div>
+      <figure class="cardf"><div class="cv" data-m1="بطاقة موعد"></div><figcaption>بطاقة موعد</figcaption></figure>
+    </article>
+    <article class="pn rv" data-w="2">
+      <div class="tg"><i></i>الهوية الثانية — أجيال بحروفها</div>
+      <figure class="sign"><img src="assets/img/sign-identity-2.jpg" alt="لافتة العيادة بهوية أجيال بحروفها" loading="lazy" width="1400" height="1050"></figure>
+      <div class="apps">
+        <figure class="ap post"><div class="scr" data-m2="post"></div><figcaption>منشور</figcaption></figure>
+        <figure class="ap story"><div class="scr" data-m2="story"></div><figcaption>قصة</figcaption></figure>
+      </div>
+      <figure class="cardf"><div class="cv" data-m2="card"></div><figcaption>بطاقة موعد</figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="row" id="c7">
+  <div class="rh"><span class="n">07</span><h2>من الأولى إلى الثانية</h2></div>
+  <p class="q">النقطة التي ربطت اللغتين في الهوية الأولى هي نفسها التي تبدأ منها الثانية.</p>
+  <div class="morph rv" id="morph">
+    <div class="stage" id="mStage">
+      <div class="lbl" id="mLbl" aria-live="polite">الهوية الأولى — بعد التعديلات</div>
+    </div>
+    <div class="ctl">
+      <button type="button" class="play" id="mPlay"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4c0 .6.7 1 1.2.6l7.6-5.2c.4-.3.4-.9 0-1.2L4.2 1.2C3.7.8 3 1.2 3 1.8z"/></svg><span>تشغيل</span></button>
+      <button type="button" class="play rmctl" id="mSwap"><span>اعرض الهوية الثانية</span></button>
+      <div class="scrub">
+        <input type="range" id="mRange" min="0" max="1000" step="1" value="0" aria-label="تقدّم الحركة من الهوية الأولى إلى الثانية">
+        <ol class="steps" aria-hidden="true"><li data-s="0"><i></i>الشعار يتجمّع في نقطته</li><li data-s="1"><i></i>النقطة تنتقل وتتلوّن</li><li data-s="2"><i></i>الحروف تُكتب من جديد</li></ol>
+      </div>
+    </div>
+    <p class="mnote">ليست حكماً بين الهويتين، بل خطوة مدروسة نحو خيار جديد: نقطة الجيم النيلية التي ربطت العربي بالإنكليزي في الأولى، تنتقل وتصير النقطة المرجانية التي تُكتب حولها «أجيال» في الثانية.</p>
+  </div>
+</section>
+
+<!-- closing -->
+<section class="close" id="close">
+  <div class="eyebrow"><i></i>سؤال واحد<i></i></div>
+  <h2>أيّ الهويتين أقرب إلى روح أجيال؟</h2>
+  <p>خذ وقتك. يمكنك العودة إلى أي معيار أعلاه، أو زيارة كل عالم كاملاً، قبل أن تختار.</p>
+  <div class="pick" role="group" aria-label="اختيار الهوية الأقرب">
+    <button type="button" data-pick="1" aria-pressed="false"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lgo" data-b1="lkH"></span>الهوية الأولى<small>أجيال التي كبرت ويانا — بعد التعديلات</small></button>
+    <button type="button" data-pick="2" aria-pressed="false"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lgo" data-aj="H"></span>الهوية الثانية<small>أجيال بحروفها</small></button>
+  </div>
+  <div class="note">
+    <label for="note">ملاحظاتك (اختياري)</label>
+    <textarea id="note" placeholder="ما الذي شعرت به أمام كل هوية؟ أي تفصيل أعجبك أو تودّ تغييره؟"></textarea>
+    <div class="saved" id="saved" aria-live="polite"></div>
+  </div>
+  <div class="revisit">
+    <a href="identity-1.html"><i style="background:#1C5FAD"></i>عالم الهوية الأولى</a>
+    <a href="identity-2.html"><i style="background:#F4574F"></i>عالم الهوية الثانية</a>
+    <a href="character.html"><i style="background:#FDB022"></i>عالم شخصية أجيال</a>
+    <a href="index.html"><i style="background:#2B2927"></i>شاشة الاختيار</a>
+  </div>
+</section>
+</main>
+<footer class="ft">أجيال · AJYAL — طب أسنان الأطفال</footer>
+
 <button class="flipbtn" type="button" id="flipbtn"><i id="fbi"></i><span id="fbl">تعرض الآن: الهوية الأولى — اضغط للتبديل</span></button>
 
-<script src="assets/js/identity1-form.js"></script>
-<script src="assets/js/form2.js"></script>
-<script>
-(function(){
-const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
-B1.mount();
-const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');defs.setAttribute('width',0);defs.setAttribute('height',0);defs.style.position='absolute';defs.innerHTML='<defs>'+I1PARTS.defs+'</defs>';document.body.prepend(defs);
-/* logos at equal visual sizes: both fitted to the same box */
-$$('[data-b1]').forEach(e=>{const [W,H]=B1.DIMS[e.dataset.b1],s=+e.dataset.s;e.innerHTML=W>=H?B1.svg(e.dataset.b1,{w:s}):B1.svg(e.dataset.b1,{h:s})});
-$$('[data-b2]').forEach(e=>{const l=B2.L[e.dataset.b2],s=+e.dataset.s;e.innerHTML=l.vb[2]>=l.vb[3]?B2.svg(e.dataset.b2,{w:s}):B2.svg(e.dataset.b2,{h:s})});
-$$('[data-m1]').forEach(e=>e.innerHTML=I1PARTS.mocks[e.dataset.m1]);
-$$('[data-m2]').forEach(e=>e.innerHTML=MOCK(e.dataset.m2));
-$$('.fr.mock svg').forEach(s=>{s.removeAttribute('width');s.removeAttribute('height');s.style.width='100%';s.style.height='100%'});
-/* elements: three per identity */
-$('#el1').innerHTML=I1PARTS.els.slice(0,3).map(([h,p,s])=>`<div><div class="fr">${s}</div><small>${h}</small></div>`).join('');
-const C={plum:'#3B293D',coral:'#D47F6D',lilac:'#D8CEDF'};let pat='';[[20,60],[52,78],[84,96],[116,114],[148,132],[180,150]].forEach(([x,h],i)=>{pat+=`<path d="M${x} 170V${170-h+12}a12 12 0 0 1 24 0V170Z" fill="${i===5?C.plum:C.lilac}" opacity="${i===5?1:.5+i*.1}"/>`});
-$('#el2').innerHTML=[[`<svg viewBox="0 0 220 180"><path d="M60 172V70a50 50 0 0 1 100 0v102Z" fill="${C.lilac}"/><path d="M60 172V70a50 50 0 0 1 100 0v102Z" fill="none" stroke="${C.plum}" stroke-width="2"/><path d="M186 160H120a22 22 0 0 1-22-22" stroke="${C.coral}" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`,'إطار العتبة'],
- [`<svg viewBox="0 0 260 90"><path d="M250 64H52a24 24 0 0 1-23-17" stroke="${C.plum}" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M250 64H200" stroke="${C.coral}" stroke-width="6" stroke-linecap="round"/></svg>`,'خط المسار'],
- [`<svg viewBox="10 10 210 170">${pat}</svg>`,'نمط الأجيال']].map(([s,h])=>`<div><div class="fr">${s}</div><small>${h}</small></div>`).join('');
-$$('.trio .fr svg').forEach(s=>{s.removeAttribute('width');s.style.width='100%';s.style.height='100%'});
-/* forms */
-async function forms(){const name=$('#fn').value.trim()||'اسم الطفل';
- try{await Promise.all([document.fonts.load('700 40px Rubik','أجيال'),document.fonts.load('500 40px Rubik','أجيال'),document.fonts.load('500 40px Alexandria','أجيال'),document.fonts.load('500 40px Plex','أجيال')])}catch(e){}
- const s1=AjyalForm.scene({format:'post',layout:'frame',grad:'sky',name,tag:'بطل أجيال اليوم',showDate:true,date:'التاريخ',showDoctor:true,doctor:'د. اسم الطبيب'}),c1=$('#f1');c1.width=s1.w;c1.height=s1.h;await AjyalForm.draw(c1.getContext('2d'),s1,{img:null,safe:false});
- const s2=Form2.scene({format:'post',layout:'arch',bg:'chalk',name}),c2=$('#f2');c2.width=s2.w;c2.height=s2.h;await Form2.draw(c2.getContext('2d'),s2,{});}
-forms();$('#fn').addEventListener('input',forms);
-/* modes */
-const fb=$('#flipbtn'),lbl=$('#fbl'),fbi=$('#fbi');
-const setShow=w=>{document.body.dataset.show=w;lbl.textContent='تعرض الآن: '+(w==='1'?'الهوية الأولى':'الهوية الثانية')+' — اضغط للتبديل';fbi.style.background=w==='1'?'#1C5FAD':'#3B293D'};
-$$('.mode button').forEach(b=>b.onclick=()=>{$$('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.classList.toggle('flip',b.dataset.m==='flip')});
-fb.onclick=()=>setShow(document.body.dataset.show==='1'?'2':'1');setShow('1');
-addEventListener('keydown',e=>{if(document.body.classList.contains('flip')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')fb.click()});
-/* criteria nav */
-const links=$$('.crit a'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-links.forEach(a=>{const t=$(a.getAttribute('href'));if(t)io.observe(t)});
-/* neutral pick: nothing preselected; remembered only in this browser */
-const K='ajyal-compare';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-const picks=$$('[data-pick]'),note=$('#note');
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-picks.forEach(b=>{b.setAttribute('aria-pressed',st.pick===b.dataset.pick);b.onclick=()=>{st.pick=st.pick===b.dataset.pick?null:b.dataset.pick;picks.forEach(x=>x.setAttribute('aria-pressed',st.pick===x.dataset.pick));save()}});
-note.value=st.note||'';note.oninput=()=>{st.note=note.value;save()};
-})();
-</script>
+<script src="assets/js/compare.js"></script>
 </body>
 </html>
