@@ -391,4 +391,4 @@ footer{background:var(--plum);color:rgba(252,246,239,.6);text-align:center;font-
 
 /* world bar on this page: full 44px touch target, a cream ring so it stays visible on the plum finale */
 body[data-world="2"] .wb .wb-main{min-height:44px;box-shadow:0 0 0 2px var(--cream),0 10px 30px rgba(0,0,0,.22)}
-@media(max-width:520px){#hero{padding-bottom:96px}}
+@media(max-width:520px){body.w2-cta-on .wb{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility 0s .25s}body .wb{transition:opacity .25s,transform .25s}}

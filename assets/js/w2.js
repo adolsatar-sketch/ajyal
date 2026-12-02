@@ -547,7 +547,7 @@ function rawSVG(id, inner, pad, extra) {
     var noDots = b.replace(/<path class="aj-dot"[^>]*\/>/, '').replace(/<path class="aj-dt"[^>]*\/>/, '');
     var arOnly = noDots.replace(/<path class="aj-(a|j|yal)"[^>]*\/>/g, '');
     var dm = b.match(/<path class="aj-dot"[^>]*\/>/), tm = b.match(/<path class="aj-dt"[^>]*\/>/);
-    out += '<g class="arw" style="transform-origin:' + (v[2] / 2) + 'px 500px">' + arOnly + '<g class="dt">' + (tm ? tm[0] : '') + '</g><g class="dt">' + (dm ? dm[0] : '') + '</g></g>';
+    out += '<g class="arw" style="transform-origin:' + (v[2] / 2) + 'px 500px">' + arOnly + '<g class="dt" style="transform-box:fill-box;transform-origin:50% 50%">' + (tm ? tm[0] : '') + '</g><g class="dt" style="transform-box:fill-box;transform-origin:50% 50%">' + (dm ? dm[0] : '') + '</g></g>';
     (b.match(/<path class="aj-(a|j|yal)"[^>]*\/>/g) || []).forEach(function (p) { out += '<g class="lt" style="transform-box:fill-box;transform-origin:50% 100%">' + p + '</g>'; });
     return out + '</svg>';
   }
@@ -568,7 +568,8 @@ function rawSVG(id, inner, pad, extra) {
       });
     } else {
       $$('.dt', ms).forEach(function (g, i) {
-        anims.push(g.animate([{ transform: 'translateY(-420px)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'translateY(0)', offset: 0.6, easing: 'ease-out' }, { transform: 'translateY(-60px)', offset: 0.8, easing: 'ease-in' }, { transform: 'translateY(0)' }], { duration: 900, delay: 150 + i * 260, easing: 'ease-in', fill: 'backwards' }));
+        /* the dots appear just under the baseline (never above a letter, where they would spell ت or خ) */
+        anims.push(g.animate([{ transform: 'translateY(-150px) scale(.6)', opacity: 0 }, { transform: 'translateY(-118px) scale(.7)', opacity: 0, offset: 0.25 }, { transform: 'translateY(0) scale(1.12,.86)', opacity: 1, offset: 0.6, easing: 'ease-out' }, { transform: 'translateY(-46px) scale(.96,1.05)', offset: 0.8, easing: 'ease-in' }, { transform: 'translateY(0)' }], { duration: 820, delay: 150 + i * 240, easing: 'ease-in', fill: 'backwards' }));
       });
     }
     settle(id, anims);
@@ -657,6 +658,11 @@ function asFile(svgStr) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + sv
       whenVisible(el, function () { if (nq.play) nq.play('wave'); });
     }
   } catch (e) { el.innerHTML = ''; }
+})();
+/* on narrow screens the fixed world bar steps aside while the hero buttons are on screen, so it never covers them */
+(function () {
+  var cta = $('#hero .cta'); if (!cta || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { document.body.classList.toggle('w2-cta-on', es[0].isIntersecting); }, { threshold: 0 }).observe(cta);
 })();
 setupReveal();
 })();
