@@ -154,10 +154,10 @@
 
   /* ---------- row 2: detail drawings ---------- */
   (function () {
-    /* identity 1: where the new touch lives — the indigo jeem dot and the two bridges */
+    /* identity 1: where the new touch lives — the indigo jeem dot and the two shared stems (alef→L, lam→J) */
     var o = '#F2A33C';
     var ring = function (x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + o + '" stroke-width="1.1" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>'; };
-    $('#s1d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="-4 -1 160 88" role="img" aria-label="نقطة الجيم النيلية وجسرا الألف واللام" style="' + vars('color') + '">' +
+    $('#s1d').insertAdjacentHTML('afterbegin', '<svg class="fit" viewBox="-4 -1 160 88" role="img" aria-label="نقطة الجيم النيلية، والألف يصير L واللام يصير J" style="' + vars('color') + '">' +
       '<defs><clipPath id="s1dClip"><rect x="-4" y="-1" width="154" height="88"/></clipPath></defs>' +
       '<g clip-path="url(#s1dClip)"><use href="#lkH" width="239.64" height="82.4"/></g>' +
       ring(112.2, 47.4, 7.2, 7.2) + ring(47.8, 49.3, 7.4, 17.5) + ring(131.6, 52.4, 7.4, 13.5) + '</svg>');
@@ -321,11 +321,11 @@
     for (var g = 0; g < 5; g++) ghostG.insertAdjacentHTML('beforeend', '<circle r="0" fill="#1C5FAD" opacity="0"/>');
     var ghosts = $$('circle', ghostG);
 
-    /* gather order: tooth, Latin word, bridges, then the Arabic word last (the dot is part of it) */
+    /* gather order: tooth, Latin word, the shared alef/lam stems, then the Arabic word last (the dot is part of it) */
     var order = {};
     parts.forEach(function (p, i) {
       var h = p.innerHTML;
-      var kind = i === 0 ? 'tooth' : /aj-br/.test(h) ? 'br' : /--we\b/.test(h) ? 'en' : 'ar';
+      var kind = i === 0 ? 'tooth' : /aj-join|aj-br/.test(h) ? 'br' : /--we\b/.test(h) ? 'en' : 'ar';
       order[i] = { tooth: [0.06, 0.27], en: [0.09, 0.3], br: [0.12, 0.32], ar: [0.15, 0.36] }[kind];
     });
 
